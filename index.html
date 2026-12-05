@@ -4,20 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shuru – New Tab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="wallpaper"></div>
 
 <header class="topbar">
-  <button id="weatherCard" class="weather" title="Weather">
-    <span id="weatherIcon" class="w-icon">⛅</span>
-    <span class="w-text">
-      <span id="weatherTemp">--°</span>
-      <span id="weatherCity">Dhaka</span>
-    </span>
-    <span id="weatherDesc" class="w-desc"></span>
-  </button>
+  <div class="brand"><img src="icons/icon48.png" alt="Shuru logo"><span>Shuru</span></div>
   <div class="top-actions">
     <button id="appsBtn" class="icon-btn" title="Google apps" aria-label="Google apps">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
@@ -39,23 +35,44 @@
 </div>
 
 <main class="center">
-  <div class="brand"><img src="icons/icon48.png" alt="Shuru logo"><span>Shuru</span></div>
-  <div id="clockWrap">
-    <div id="digitalClock">
-      <span id="clockTime">--:--</span><span id="clockAmPm"></span>
+  <section class="hero">
+    <div class="hero-clock">
+      <div id="clockBlob" class="clock-blob">
+        <div id="analogClock">
+          <svg viewBox="0 0 100 100" width="150" height="150">
+            <circle cx="50" cy="50" r="48" class="ac-face"/>
+            <line id="acHour" x1="50" y1="50" x2="50" y2="28" class="ac-hand ac-hour"/>
+            <line id="acMin" x1="50" y1="50" x2="50" y2="18" class="ac-hand ac-min"/>
+            <line id="acSec" x1="50" y1="50" x2="50" y2="14" class="ac-hand ac-sec"/>
+            <circle cx="50" cy="50" r="3" class="ac-dot"/>
+          </svg>
+        </div>
+      </div>
+      <div id="digitalClock">
+        <span id="clockTime">--:--</span><span id="clockAmPm"></span>
+      </div>
+      <div id="dateLine">—</div>
+      <div id="greeting">Good morning</div>
     </div>
-    <div id="analogClock" class="hidden">
-      <svg viewBox="0 0 100 100" width="150" height="150">
-        <circle cx="50" cy="50" r="48" class="ac-face"/>
-        <line id="acHour" x1="50" y1="50" x2="50" y2="28" class="ac-hand ac-hour"/>
-        <line id="acMin" x1="50" y1="50" x2="50" y2="18" class="ac-hand ac-min"/>
-        <line id="acSec" x1="50" y1="50" x2="50" y2="14" class="ac-hand ac-sec"/>
-        <circle cx="50" cy="50" r="3" class="ac-dot"/>
-      </svg>
+    <div id="weatherCard" class="weather-card" title="Weather">
+      <div class="wc-top">
+        <span id="weatherIcon" class="wc-icon">⛅</span>
+        <div class="wc-cond">
+          <span id="weatherDesc" class="wc-desc"></span>
+          <span id="weatherCity" class="wc-city">Dhaka</span>
+        </div>
+        <span id="weatherTemp" class="wc-temp">--°</span>
+      </div>
+      <div class="wc-row">
+        <span id="weatherFeels" class="wc-pill"></span>
+        <span id="weatherHiLo" class="wc-pill"></span>
+      </div>
+      <div class="wc-hum">
+        <span class="wc-hum-label">💧 <span data-i18n="humidity">Humidity</span> <b id="weatherHumVal">–</b></span>
+        <div class="wc-bar"><div id="weatherHumBar"></div></div>
+      </div>
     </div>
-    <div id="dateLine">—</div>
-    <div id="greeting">Good morning</div>
-  </div>
+  </section>
 
   <form id="searchForm" class="search" autocomplete="off">
     <button type="button" id="engineBtn" class="engine-btn" title="Search engine">
@@ -64,9 +81,14 @@
     </button>
     <input id="searchInput" type="text" placeholder="Search the web" aria-label="Search">
     <button type="button" id="micBtn" class="mic-btn" title="Voice search" aria-label="Voice search"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
-    <button type="submit" class="go-btn" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
+    <button type="submit" class="search-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span data-i18n="search">Search</span></button>
     <div id="engineMenu" class="engine-menu hidden"></div>
   </form>
+
+  <div class="engine-switch">
+    <div class="es-group"><span class="es-label" data-i18n="searchWith">Search with</span><div id="engineWith" class="es-pills"></div></div>
+    <div class="es-group"><span class="es-label" data-i18n="searchOn">Search on</span><div id="engineOn" class="es-pills"></div></div>
+  </div>
 
   <section class="shortcuts">
     <div id="shortcutGrid" class="shortcut-grid"></div>
@@ -82,7 +104,7 @@
 <footer class="bottombar">
   <button id="todoBtn" class="pill-btn">☑ <span data-i18n="todo">To-do</span> <span id="todoCount" class="count-badge hidden">0</span></button>
   <button id="bookmarkBtn" class="pill-btn">★ <span data-i18n="bookmarks">Bookmarks</span></button>
-  <span class="credit">Shuru · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.pro.bd" target="_blank" rel="noopener">Kazi Rifat</a></span>
+  <span class="credit">Shuru · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.vercel.app" target="_blank" rel="noopener">Kazi Rifat</a></span>
 </footer>
 
 <!-- To-do panel -->
@@ -100,9 +122,9 @@
   <p id="bookmarkEmpty" class="panel-note hidden" data-i18n="noBookmarks">No bookmarks yet — or bookmarks are not available on this page.</p>
 </div>
 
-<!-- Settings modal -->
-<div id="settingsModal" class="modal-overlay hidden">
-  <div class="modal">
+<!-- Settings drawer -->
+<div id="settingsModal" class="drawer-overlay hidden">
+  <aside class="drawer">
     <div class="panel-head"><h2 data-i18n="settings">Settings</h2><button class="icon-btn close-panel" data-close="settingsModal">✕</button></div>
 
     <h3 data-i18n="appearance">Appearance</h3>
@@ -146,8 +168,8 @@
       <button id="resetBtn" class="mini-btn danger" data-i18n="resetAll">Reset all</button>
     </div>
 
-    <p class="about">Shuru 1.0.0 · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.pro.bd" target="_blank" rel="noopener">Kazi Rifat</a> · <a href="https://github.com/NrBro/shuru-new-tab" target="_blank" rel="noopener">GitHub</a><br><span data-i18n="privacyNote">All data stays in your browser. Weather by Open-Meteo.</span></p>
-  </div>
+    <p class="about">Shuru 1.1.0 · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.vercel.app" target="_blank" rel="noopener">Kazi Rifat</a> · <a href="https://github.com/NrBro/shuru-new-tab" target="_blank" rel="noopener">GitHub</a><br><span data-i18n="privacyNote">All data stays in your browser. Weather by Open-Meteo.</span></p>
+  </aside>
 </div>
 
 <!-- Shortcut editor modal -->
@@ -165,8 +187,8 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="js/i18n.js?v=2"></script>
-<script src="js/weather.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/i18n.js?v=3"></script>
+<script src="js/weather.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

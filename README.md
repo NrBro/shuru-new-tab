@@ -22,7 +22,7 @@ A fresh, beautiful new tab for your browser — clock, search, shortcuts, weathe
 
 - **Clock & greeting** — digital or analog clock, 12/24-hour, date and a greeting with your name
 - **Smart search** — Google, DuckDuckGo, Bing, Brave, YouTube, Images, Reddit, Wikipedia and Quora, with live suggestions and voice search
-- **Shortcuts** — add, edit and delete your favourite sites; BTEB Results and kazirifat.pro.bd included by default
+- **Shortcuts** — add, edit and delete your favourite sites; BTEB Results and kazirifat.vercel.app included by default
 - **AI tools** — ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, Meta AI, Grok and more, one click away
 - **Live weather** — current temperature, feels-like, humidity and daily high/low via Open-Meteo — no API key needed
 - **To-do list** — pin what matters; done tasks clear at midnight, pinned ones reset to pending
@@ -74,7 +74,7 @@ Shuru is an original implementation, written from scratch. It is inspired by the
 
 ## 👤 Author
 
-**Kazi Rifat** ([@NrBro](https://github.com/NrBro)) — [kazirifat.pro.bd](https://kazirifat.pro.bd) · [btebresults.com](https://btebresults.com)
+**Kazi Rifat** ([@NrBro](https://github.com/NrBro)) — [kazirifat.vercel.app](https://kazirifat.vercel.app) · [btebresults.com](https://btebresults.com)
 
 ## 📜 License
 

@@ -56,6 +56,14 @@ async function fetchWeather(city, unit, lat, lon) {
     const conv = v => unit === "f" ? Math.round(v * 9 / 5 + 32) : Math.round(v);
     descEl.textContent = label + " · " + conv(hi) + "° / " + conv(lo) + "°";
     const feels = unit === "f" ? Math.round(c.apparent_temperature * 9 / 5 + 32) : Math.round(c.apparent_temperature);
+    const feelsEl = document.getElementById("weatherFeels");
+    const hiLoEl = document.getElementById("weatherHiLo");
+    const humValEl = document.getElementById("weatherHumVal");
+    const humBarEl = document.getElementById("weatherHumBar");
+    if (feelsEl) feelsEl.textContent = (typeof t === "function" ? t("feelsLike") : "Feels") + " " + feels + "°";
+    if (hiLoEl) hiLoEl.textContent = "↑ " + conv(hi) + "°  ↓ " + conv(lo) + "°";
+    if (humValEl) humValEl.textContent = c.relative_humidity_2m + "%";
+    if (humBarEl) humBarEl.style.width = c.relative_humidity_2m + "%";
     document.getElementById("weatherCard").title =
       (typeof t === "function" ? t("feelsLike") : "Feels") + " " + feels + "° · " +
       (typeof t === "function" ? t("humidity") : "Humidity") + " " + c.relative_humidity_2m + "%";
@@ -65,6 +73,8 @@ async function fetchWeather(city, unit, lat, lon) {
     tempEl.textContent = "--°";
     cityEl.textContent = city || "—";
     descEl.textContent = t("weatherFail");
+    const humBarEl = document.getElementById("weatherHumBar");
+    if (humBarEl) humBarEl.style.width = "0%";
     return null;
   }
 }

@@ -20,6 +20,7 @@ const I18N = {
     listening: "Listening…", locationFail: "Could not get your location",
     confirmReset: "Reset everything to default?",
     feelsLike: "Feels", humidity: "Humidity",
+    search: "Search", searchWith: "Search with", searchOn: "Search on",
     quotes: [
       "Every new tab is a new beginning.",
       "Small steps every day add up.",
@@ -51,6 +52,7 @@ const I18N = {
     listening: "শুনছি…", locationFail: "আপনার অবস্থান পাওয়া যায়নি",
     confirmReset: "সবকিছু আগের অবস্থায় ফিরিয়ে দেব?",
     feelsLike: "অনুভূত", humidity: "আর্দ্রতা",
+    search: "খুঁজুন", searchWith: "সার্চ ইঞ্জিন", searchOn: "সার্চ মাধ্যম",
     quotes: [
       "প্রতিটি নতুন ট্যাবই একটি নতুন শুরু।",
       "প্রতিদিন ছোট ছোট পদক্ষেপই বড় হয়।",

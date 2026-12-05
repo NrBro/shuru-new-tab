@@ -1,4 +1,4 @@
-/* Shuru – New Tab. Fresh stylesheet, Material You inspired. */
+/* Shuru – New Tab v2. Fresh stylesheet, Material You inspired. */
 :root {
   --primary: #6750a4;
   --primary-soft: rgba(103, 80, 164, .14);
@@ -10,7 +10,7 @@
   --shadow: 0 8px 28px rgba(0, 0, 0, .14);
   --radius: 22px;
   --bg: linear-gradient(160deg, #e8def8 0%, #fef7ff 55%, #d8e2ff 100%);
-  --font: "Segoe UI", system-ui, -apple-system, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  --font: "Poppins", "Segoe UI", system-ui, -apple-system, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
 }
 body.dark {
   --surface: rgba(32, 29, 38, .82);
@@ -46,21 +46,12 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- top bar ---------- */
 .topbar {
-  display: flex; justify-content: space-between; align-items: flex-start;
+  display: flex; justify-content: space-between; align-items: center;
   padding: 18px 22px;
 }
-.weather {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--surface); border: 1px solid var(--outline);
-  border-radius: 999px; padding: 8px 16px 8px 12px;
-  color: var(--on-surface); box-shadow: var(--shadow);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-}
-.w-icon { font-size: 26px; line-height: 1; }
-.w-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
-#weatherTemp { font-size: 19px; font-weight: 700; }
-#weatherCity { font-size: 12px; color: var(--on-surface-2); }
-.w-desc { font-size: 13px; color: var(--on-surface-2); max-width: 130px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: var(--shadow); }
+.brand span { font-size: 21px; font-weight: 600; letter-spacing: .5px; }
 .top-actions { display: flex; gap: 10px; }
 .icon-btn {
   width: 44px; height: 44px; border-radius: 50%;
@@ -91,15 +82,33 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- center ---------- */
 .center {
-  max-width: 760px; margin: 2vh auto 0; padding: 0 20px 96px;
+  max-width: 980px; margin: 1vh auto 0; padding: 0 20px 96px;
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
-.brand { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
-.brand img { width: 30px; height: 30px; border-radius: 9px; box-shadow: var(--shadow); }
-.brand span { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
-#digitalClock { font-size: clamp(64px, 12vw, 110px); font-weight: 300; line-height: 1; letter-spacing: -2px; }
+
+/* ---------- hero: clock blob + weather card ---------- */
+.hero {
+  width: 100%; display: flex; gap: 24px; align-items: stretch; justify-content: center;
+}
+.hero-clock {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0;
+}
+.clock-blob {
+  width: 216px; height: 216px; background: var(--surface-solid);
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  animation: blobMorph 14s ease-in-out infinite;
+}
+@keyframes blobMorph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+  50% { border-radius: 45% 55% 42% 58% / 56% 44% 58% 44%; }
+}
+#digitalClock { font-size: clamp(64px, 11vw, 104px); font-weight: 300; line-height: 1; letter-spacing: -2px; }
 #clockAmPm { font-size: clamp(20px, 3vw, 30px); font-weight: 600; margin-left: 8px; }
-#analogClock { margin: 6px 0; }
+#analogClock { line-height: 0; }
 .ac-face { fill: var(--surface); stroke: var(--outline); stroke-width: 2; }
 .ac-hand { stroke: var(--on-surface); stroke-linecap: round; }
 .ac-hour { stroke-width: 5; } .ac-min { stroke-width: 3.5; } .ac-sec { stroke: var(--primary); stroke-width: 2; }
@@ -107,9 +116,39 @@ button { font-family: inherit; cursor: pointer; }
 #dateLine { margin-top: 10px; font-size: 18px; color: var(--on-surface-2); }
 #greeting { margin-top: 4px; font-size: clamp(22px, 3.4vw, 30px); font-weight: 600; }
 
+.weather-card {
+  flex: 0 0 330px; background: var(--surface); border: 1px solid var(--outline);
+  border-radius: 26px; box-shadow: var(--shadow); padding: 20px 22px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  text-align: left;
+}
+.wc-top { display: flex; align-items: center; gap: 12px; }
+.wc-icon { font-size: 44px; line-height: 1; }
+.wc-cond { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wc-desc { font-size: 15px; font-weight: 500; }
+.wc-city { font-size: 13px; color: var(--on-surface-2); }
+.wc-temp { margin-left: auto; font-size: 48px; font-weight: 600; line-height: 1; }
+.wc-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.wc-pill {
+  background: var(--primary-soft); border-radius: 999px; padding: 6px 13px;
+  font-size: 13px; font-weight: 600; color: var(--on-surface);
+}
+.wc-pill:empty { display: none; }
+.wc-hum-label { font-size: 13px; color: var(--on-surface-2); }
+.wc-hum-label b { color: var(--on-surface); }
+.wc-bar {
+  height: 8px; background: var(--primary-soft); border-radius: 999px;
+  margin-top: 7px; overflow: hidden;
+}
+#weatherHumBar {
+  height: 100%; width: 0; background: var(--primary);
+  border-radius: 999px; transition: width .6s ease;
+}
+
 /* ---------- search ---------- */
 .search {
-  position: relative; width: 100%; max-width: 620px; margin-top: 26px;
+  position: relative; width: 100%; max-width: 640px; margin-top: 30px;
   display: flex; align-items: center; gap: 6px;
   background: var(--surface); border: 1px solid var(--outline);
   border-radius: 999px; padding: 6px 8px 6px 10px; box-shadow: var(--shadow);
@@ -128,14 +167,21 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--on-surface); font-size: 17px; font-family: inherit; padding: 8px 4px;
 }
 #searchInput::placeholder { color: var(--on-surface-2); }
-.mic-btn, .go-btn {
+.mic-btn {
   border: none; background: transparent; color: var(--on-surface-2);
   width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.mic-btn:hover, .go-btn:hover { background: var(--primary-soft); }
+.mic-btn:hover { background: var(--primary-soft); }
 .mic-btn.listening { background: #fce8e6; color: #c5221f; animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { transform: scale(1.12); } }
+.search-btn {
+  border: none; background: var(--primary); color: #fff;
+  border-radius: 999px; padding: 10px 20px; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 600;
+}
+.search-btn:hover { filter: brightness(1.12); }
 .engine-menu {
   position: absolute; top: calc(100% + 8px); left: 10px; z-index: 40;
   background: var(--surface-solid); border: 1px solid var(--outline);
@@ -162,11 +208,28 @@ button { font-family: inherit; cursor: pointer; }
 }
 .suggest-box button:hover { background: var(--primary-soft); }
 
+/* ---------- engine switch ---------- */
+.engine-switch {
+  margin-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.es-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.es-label { font-size: 13px; font-weight: 600; color: var(--on-surface-2); }
+.es-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.es-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--outline); border-radius: 999px;
+  padding: 7px 14px; color: var(--on-surface); font-size: 13.5px; font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.es-pill:hover { background: var(--primary-soft); }
+.es-pill img { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.es-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
 /* ---------- shortcuts ---------- */
 .shortcuts { width: 100%; margin-top: 30px; }
 .shortcut-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
-  gap: 10px; max-width: 620px; margin: 0 auto;
+  gap: 10px; max-width: 680px; margin: 0 auto;
 }
 .shortcut {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -259,6 +322,20 @@ button { font-family: inherit; cursor: pointer; }
 .bookmark-list a:hover { background: var(--primary-soft); }
 .bookmark-list img { width: 18px; height: 18px; border-radius: 4px; }
 
+/* ---------- settings drawer ---------- */
+.drawer-overlay {
+  position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .45);
+}
+.drawer {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 94vw);
+  background: var(--surface-solid); box-shadow: -8px 0 28px rgba(0, 0, 0, .22);
+  padding: 22px; overflow-y: auto;
+  animation: slideIn .25s ease;
+}
+@keyframes slideIn { from { transform: translateX(48px); opacity: 0; } }
+.drawer h3 { font-size: 15px; color: var(--on-surface-2); margin: 20px 0 10px; text-transform: uppercase; letter-spacing: .4px; }
+.drawer h3:first-of-type { margin-top: 4px; }
+
 /* ---------- modal ---------- */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .45);
@@ -307,9 +384,14 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (max-width: 640px) {
-  .w-desc { display: none; }
   .credit { display: none; }
   #digitalClock { font-size: 58px; }
   .center { margin-top: 1vh; padding-bottom: 24px; }
   .bottombar { position: static; padding: 6px 20px 26px; }
+  .hero { flex-direction: column; align-items: center; gap: 18px; }
+  .clock-blob { width: 182px; height: 182px; margin-bottom: 12px; }
+  .weather-card { flex: none; width: 100%; max-width: 420px; }
+  .search-btn span { display: none; }
+  .search-btn { padding: 10px 14px; }
+  .es-group { flex-direction: column; gap: 6px; }
 }

@@ -53,7 +53,7 @@ const THEMES = [
 ];
 const DEFAULT_SHORTCUTS = [
   { name: "BTEB Results", url: "https://btebresults.com", icon: "https://btebresults.com/favicon-96x96.png" },
-  { name: "Kazi Rifat", url: "https://kazirifat.pro.bd", icon: null },
+  { name: "Kazi Rifat", url: "https://kazirifat.vercel.app", icon: null },
   { name: "YouTube", url: "https://www.youtube.com" },
   { name: "Gmail", url: "https://mail.google.com" },
   { name: "Facebook", url: "https://www.facebook.com" },
@@ -61,7 +61,7 @@ const DEFAULT_SHORTCUTS = [
   { name: "Drive", url: "https://drive.google.com", icon: "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" }
 ];
 const DEFAULTS = {
-  lang: null, name: "", theme: "#6750a4", dark: false, clockStyle: "digital",
+  lang: null, name: "", theme: "#6750a4", dark: false, clockStyle: "analog",
   hour24: false, engine: "google", city: "Dhaka", unit: "c",
   wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0
 };
@@ -151,7 +151,7 @@ function tickClock() {
   $("dateLine").textContent = now.toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric" });
   const showAnalog = S.clockStyle === "analog";
   $("digitalClock").classList.toggle("hidden", showAnalog);
-  $("analogClock").classList.toggle("hidden", !showAnalog);
+  $("clockBlob").classList.toggle("hidden", !showAnalog);
   if (showAnalog) {
     const hDeg = ((h % 12) + now.getMinutes() / 60) * 30;
     const mDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
@@ -189,9 +189,27 @@ function renderEngineMenu() {
     const b = document.createElement("button");
     b.type = "button";
     b.innerHTML = `<img src="${e.icon}" alt=""><span>${e.name}</span>${e.id === S.engine ? " ✓" : ""}`;
-    b.onclick = () => { S.engine = e.id; renderEngineBtn(); renderEngineMenu(); m.classList.add("hidden"); saveAll(); };
+    b.onclick = () => { selectEngine(e.id); m.classList.add("hidden"); };
     m.appendChild(b);
   });
+}
+function selectEngine(id) {
+  S.engine = id; renderEngineBtn(); renderEngineMenu(); renderEngineSwitch(); saveAll();
+}
+function renderEngineSwitch() {
+  const withEl = $("engineWith"), onEl = $("engineOn");
+  if (!withEl || !onEl) return;
+  const mk = e => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "es-pill" + (e.id === S.engine ? " active" : "");
+    b.innerHTML = `<img src="${e.icon}" alt=""><span>${e.name}</span>`;
+    b.onclick = () => selectEngine(e.id);
+    return b;
+  };
+  withEl.innerHTML = ""; onEl.innerHTML = "";
+  ENGINES.slice(0, 4).forEach(e => withEl.appendChild(mk(e)));
+  ENGINES.slice(4).forEach(e => onEl.appendChild(mk(e)));
 }
 let suggestTimer = null;
 async function fetchSuggestions(q) {
@@ -378,7 +396,7 @@ function bindPanels() {
   $("appsBtn").onclick = e => { e.stopPropagation(); $("appsMenu").classList.toggle("hidden"); };
   document.querySelectorAll(".close-panel").forEach(b =>
     b.onclick = () => $(b.dataset.close).classList.add("hidden"));
-  document.querySelectorAll(".modal-overlay").forEach(o =>
+  document.querySelectorAll(".modal-overlay, .drawer-overlay").forEach(o =>
     o.addEventListener("click", e => { if (e.target === o) o.classList.add("hidden"); }));
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllPanels(); });
   document.addEventListener("click", e => {
@@ -475,7 +493,7 @@ async function init() {
   if ((S.defaultsV || 0) < 2) {
     const ICON_FIX = {
       "btebresults.com": "https://btebresults.com/favicon-96x96.png",
-      "kazirifat.pro.bd": null,
+      "kazirifat.vercel.app": null,
       "drive.google.com": "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png"
     };
     shortcuts = shortcuts
@@ -485,6 +503,19 @@ async function init() {
         return fix === undefined ? sc : { ...sc, icon: fix };
       });
     S.defaultsV = 2;
+  }
+
+  // v3: pro look — analog blob clock by default; portfolio links move from
+  // the broken kazirifat.pro.bd domain to kazirifat.vercel.app.
+  if ((S.defaultsV || 0) < 3) {
+    S.clockStyle = "analog";
+    shortcuts = shortcuts.map(sc => {
+      if (/kazirifat\.pro\.bd/i.test(sc.url || "")) {
+        return { ...sc, url: sc.url.replace(/kazirifat\.pro\.bd/i, "kazirifat.vercel.app") };
+      }
+      return sc;
+    });
+    S.defaultsV = 3;
   }
 
   if (!S.lang) {
@@ -497,6 +528,7 @@ async function init() {
   applyTheme();
   renderEngineBtn();
   renderEngineMenu();
+  renderEngineSwitch();
   renderShortcuts();
   renderAiTools();
   renderTodos();
