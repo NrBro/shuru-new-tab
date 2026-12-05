@@ -14,6 +14,8 @@
   <img src="https://img.shields.io/badge/version-2.0.0-blue?style=for-the-badge" alt="Version 2.0.0">
   <img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" alt="License: GPL-3.0">
   <a href="https://github.com/NrBro/shuru-new-tab/stargazers"><img src="https://img.shields.io/github/stars/NrBro/shuru-new-tab?style=for-the-badge" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/github/last-commit/NrBro/shuru-new-tab?style=for-the-badge" alt="Last commit">
+  <img src="https://img.shields.io/github/contributors/NrBro/shuru-new-tab?style=for-the-badge" alt="Contributors">
 </p>
 
 <p align="center">
@@ -48,14 +50,18 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 ## Everyday features
 
 - 🕐 **Clock & date** — analog clock, digital time, greeting
-- 🌤 **Weather** — current conditions, feels-like temperature, humidity, high/low (WeatherAPI — works out of the box; add your own free key in Settings, see `docs/Get_WeatherAPI_Key.html`)
-- 🔍 **Search** — with your default engine or Google, DuckDuckGo, Bing, Brave and more, with suggestions and voice search
-- 🔗 **Shortcuts** — your favourite sites in one row, with favicons and an add/edit menu
-- ⭐ **Bookmarks sidebar, to-do list, Google Apps grid** — all one click away
+- 👋 **Personalized greeting** — add your name or a custom message, so you're greeted each time you open a new tab
+- 🌤 **Weather** — live temperature, conditions, humidity, feels-like, and high/low. Supports °C and °F, with location customization (WeatherAPI — works out of the box; add your own free key in Settings, see `docs/Get_WeatherAPI_Key.html`)
+- 🔍 **Search** — with your default engine or Google, DuckDuckGo, Bing, Brave and more, with suggestions and integrated voice typing
+- 🔗 **Shortcuts** — your favourite sites in one row (YouTube, Email, WhatsApp and more), with favicons and an add/edit menu
+- ⭐ **Bookmarks sidebar** — view, delete, and organize bookmarks in either list or grid layout
+- ✅ **To-do list** — manage daily tasks, pin important ones, and enjoy automatic cleanup at the start of each day (pinned tasks reset to pending)
 - 🤖 **AI tools** — ChatGPT, Gemini, Claude, DeepSeek, Copilot and more, plus your own custom tools
-- 🎨 **Custom colours and your own wallpaper**
-- 🌍 **33 languages** — including বাংলা, हिन्दी, العربية and more
-- 💾 **Backup & restore** — export your settings as a file, restore them anywhere
+- 🎨 **Custom colours and wallpaper** — upload your own wallpapers or enable daily random images from [Lorem Picsum](https://picsum.photos)
+- 🌍 **33 languages** — including বাংলা, हिन्दी, العربية and more (full list below)
+- 💾 **Backup & reset** — save or restore your setup anytime, or reset everything to default with one click
+
+**Browser compatibility:** all Chromium-based browsers — **Chrome**, **Edge**, **Brave** and **Opera** — as well as Firefox-based browsers like **Firefox** and **Zen**.
 
 ## 🎨 Design
 
@@ -88,18 +94,62 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 
 **From the store:** Chrome Web Store (link coming soon).
 
-### Chrome / Edge / Brave — load unpacked
+### Download
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
-2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the unzipped folder.
-4. Open a new tab — Shuru is your start page.
+Clone the repository:
 
-### Firefox
+```bash
+git clone https://github.com/NrBro/shuru-new-tab.git
+```
+
+Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Download-ZIP-blue.svg)](https://github.com/NrBro/shuru-new-tab/archive/refs/heads/main.zip)
+
+### Chrome / Edge / Brave / Opera — load unpacked
+
+1. Download or clone this repository and unzip it if needed.
+2. Open the extensions page in your browser:
+   - Chrome: `chrome://extensions`
+   - Edge: `edge://extensions`
+   - Brave: `brave://extensions`
+   - Opera: `opera://extensions`
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the unzipped folder.
+5. Open a new tab — Shuru is your start page.
+
+> **Opera note:** Opera does not support replacing the default New Tab. As a workaround, set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page or set of pages** → add `chrome-extension://<your-extension-id>/index.html` (find the 32-character ID in `opera://extensions`).
+
+### Firefox — temporary add-on
 
 1. Download and unzip this repository.
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**.
 3. Choose `manifest.json` inside the folder. (Temporary add-ons are removed when Firefox restarts; the store listing is coming soon.)
+
+**Make it your new tab in Firefox:** hover the New Tab button to see the extension's UUID (or find it in `about:debugging`), then go to Settings → **Home** → **Custom URLs...** and paste `moz-extension://<UUID>/index.html`.
+
+**Zen Browser only:** open `about:config`, search for `zen.urlbar.replace-newtab` and set it to **false**, so Zen does not override the custom new tab page.
+
+## 🌐 Supported languages (33)
+
+<details>
+<summary>Click to see all 33 languages</summary>
+
+| Language | Code | Language | Code | Language | Code |
+| --- | --- | --- | --- | --- | --- |
+| Arabic — العربية | ar_SA | Armenian — Հայերեն | hy | Azerbaijani — Azərbaycanca | az |
+| Bangla — বাংলা | bn | Chinese (Simplified) — 简体中文 | zh | Chinese (Traditional) — 繁體中文 | zh_TW |
+| Czech — Čeština | cs | English | en | French — Français | fr |
+| German — Deutsch | de | Greek — Ελληνικά | el | Hindi — हिंदी | hi |
+| Hungarian — Magyar | hu | Indonesian — Bahasa Indonesia | idn | Italian — Italiano | it |
+| Japanese — 日本語 | ja | Korean — 한국어 | ko | Marathi — मराठी | mr |
+| Nepali — नेपाली | ne | Persian — فارسی | fa | Polish — Polski | pl |
+| Portuguese — Português | pt | Russian — Русский | ru | Slovenian — Slovenščina | sl |
+| Spanish — Español | es | Swedish — Svenska | sv | Tamil — தமிழ் | ta |
+| Thai — ภาษาไทย | th | Turkish — Türkçe | tr | Ukrainian — Українська | uk |
+| Urdu — اردو | ur | Uzbek — O'zbek | uz | Vietnamese — Tiếng Việt | vi |
+
+Translations come from the original MYNT project — see the translator credits in the [MYNT README](https://github.com/prem-k-r/MaterialYouNewTab#currently-supported-languages-33). New translations are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+</details>
 
 ## 🗂 Project layout
 
@@ -109,9 +159,24 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 - `scripts/`: the rest of the page logic
 - `locales/`: translations
 
+## 🤝 Contributing
+
+Contributions are welcome! Fork the repository, create a branch (`git checkout -b feature/YourFeature`), commit your changes and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the details.
+
+## ❓ Issues and Support
+
+- If you find a bug or something does not work, please open an issue on [GitHub](https://github.com/NrBro/shuru-new-tab/issues).
+- For general questions, open an issue too — it helps other users with the same question.
+
 ## 🔒 Privacy
 
-No accounts, no analytics, no tracking. Your settings stay in your browser. Optional features (weather, search suggestions, bookmarks, random wallpaper, quotes) contact the services listed in the [privacy policy](privacy-policy.html) only when you turn them on or use them.
+Shuru prioritizes your privacy and is focused solely on giving you a better start page.
+
+- **No commercialization** — absolutely no ads, paid features, or premium tiers
+- **No trackers** — no data collection, analytics, or background reporting of any kind
+- **No access to personal information** — all settings, cache, and preferences are stored locally in your browser
+
+Optional features (weather, search suggestions, bookmarks, random wallpaper, quotes) contact the services listed in the [privacy policy](privacy-policy.html) only when you turn them on or use them.
 
 ## 🙏 Credits
 
