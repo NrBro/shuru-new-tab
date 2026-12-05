@@ -53,7 +53,7 @@ const AI_TOOLS = [
   { name: "Suno", url: "https://suno.com", c: "#000000", l: "Su" }
 ];
 const THEMES = [
-  { name: "Blue", c: "#2563eb" }, { name: "Deep Blue", c: "#1565c0" },
+  { name: "Blue", c: "#5b4fe0" }, { name: "Deep Blue", c: "#1565c0" },
   { name: "Teal", c: "#00696d" }, { name: "Green", c: "#2e7d32" },
   { name: "Amber", c: "#8c4a03" }, { name: "Red", c: "#b3261e" },
   { name: "Pink", c: "#c2185b" }, { name: "Purple", c: "#7c4dff" }
@@ -68,7 +68,7 @@ const DEFAULT_SHORTCUTS = [
   { name: "Drive", url: "https://drive.google.com", icon: "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" }
 ];
 const DEFAULTS = {
-  lang: null, name: "", theme: "#2563eb", dark: false, clockStyle: "analog",
+  lang: null, name: "", theme: "#5b4fe0", dark: false, clockStyle: "analog",
   hour24: false, engine: "google", city: "Dhaka", unit: "c",
   wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0,
   focus: "", themeMode: "system", opacity: 82
@@ -617,6 +617,11 @@ async function init() {
     if (S.theme === "#6750a4") S.theme = "#2563eb";
     if (S.wallpaper === "daily") S.wallpaper = "none";
     S.defaultsV = 6;
+  }
+  // v7: Sunrise Glass accent (violet-blue) from the fork's restyle.
+  if ((S.defaultsV || 0) < 7) {
+    if (S.theme === "#2563eb") S.theme = "#5b4fe0";
+    S.defaultsV = 7;
   }
 
   if (!S.lang) {
