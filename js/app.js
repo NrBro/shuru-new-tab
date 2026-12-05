@@ -137,6 +137,19 @@ function renderThemes() {
 }
 
 /* ---------------- clock / greeting / date / quote ---------------- */
+function buildClockFace() {
+  const g = $("acTicks");
+  if (!g) return;
+  for (let i = 0; i < 12; i++) {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", "50"); l.setAttribute("y1", "4");
+    l.setAttribute("x2", "50"); l.setAttribute("y2", i % 3 === 0 ? "11" : "8");
+    l.setAttribute("class", "ac-tick");
+    l.setAttribute("stroke-width", i % 3 === 0 ? "2.5" : "1.5");
+    l.setAttribute("transform", `rotate(${i * 30} 50 50)`);
+    g.appendChild(l);
+  }
+}
 function tickClock() {
   const now = new Date();
   const locale = LANG === "bn" ? "bn-BD" : "en-US";
@@ -493,6 +506,7 @@ async function init() {
   if ((S.defaultsV || 0) < 2) {
     const ICON_FIX = {
       "btebresults.com": "https://btebresults.com/favicon-96x96.png",
+      "kazirifat.pro.bd": null,
       "kazirifat.vercel.app": null,
       "drive.google.com": "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png"
     };
@@ -534,6 +548,7 @@ async function init() {
   renderTodos();
   showQuote();
   syncSettingsForm();
+  buildClockFace();
   tickClock();
   setInterval(tickClock, 1000);
   setInterval(refreshWeather, 30 * 60 * 1000);
