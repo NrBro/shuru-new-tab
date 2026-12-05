@@ -1,0 +1,5 @@
+Shuru New Tab is a modified version of Material You New Tab (MYNT).
+Original work: Copyright (c) 2024-2026 Prem, 2023-2025 XengShi, https://github.com/prem-k-r/MaterialYouNewTab
+Modifications: Copyright (c) 2026 Shuru New Tab contributors
+Changes: added shuru.css style layer; added "Shuru Pro" (shuru-pro.css, scripts/shuru-pro.js: looks, focus timer, quick notes, daily focus, Bangla date, zen mode, command palette); new icons; renamed and rebranded; manifest/version updated; upstream changelog, community docs, verification tag and CI templates removed.
+Licensed under the GNU General Public License v3.0.

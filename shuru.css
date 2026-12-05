@@ -1,0 +1,144 @@
+/*
+ * Shuru New Tab - style layer ("Sunrise Glass")
+ * Based on "Material You New Tab" (MYNT)
+ * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Modifications (c) 2026 Shuru New Tab contributors
+ * Licensed under the GNU General Public License v3.0 (GPL-3.0)
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+
+:root {
+	--main-font-family: "Plus Jakarta Sans", "Hind Siliguri", "poppins", sans-serif;
+	--round: 26px;
+	--shuru-ease: cubic-bezier(0.22, 0.9, 0.24, 1);
+	--shuru-sun: #8fe0c2;
+	--shuru-rose: #ffb4a8;
+	--shuru-edge: rgba(255, 255, 255, 0.65);
+	--shuru-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -16px color-mix(in srgb, var(--darkerColor-blue) 55%, transparent);
+	--shuru-shadow-hover: 0 1px 0 rgba(255,255,255,.8) inset, 0 22px 44px -16px color-mix(in srgb, var(--darkerColor-blue) 70%, transparent);
+}
+
+/* ---------- Background: sunrise mesh + faint dot grid ---------- */
+body:not([data-bg="wallpaper"]) {
+	background-image:
+		radial-gradient(55vmax 45vmax at 8% 105%, color-mix(in srgb, var(--shuru-sun) 55%, transparent), transparent 62%),
+		radial-gradient(45vmax 40vmax at 96% 4%, color-mix(in srgb, var(--darkColor-blue) 30%, transparent), transparent 62%),
+		radial-gradient(40vmax 30vmax at 70% 100%, color-mix(in srgb, var(--shuru-rose) 35%, transparent), transparent 65%);
+	background-attachment: fixed;
+}
+html.black-theme body:not([data-bg="wallpaper"]) {
+	background-image:
+		radial-gradient(55vmax 45vmax at 8% 105%, color-mix(in srgb, var(--shuru-sun) 14%, transparent), transparent 62%),
+		radial-gradient(45vmax 40vmax at 96% 4%, color-mix(in srgb, var(--darkColor-blue) 18%, transparent), transparent 62%);
+}
+body:not([data-bg="wallpaper"])::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	background-image: radial-gradient(color-mix(in srgb, var(--textColorDark-blue) 14%, transparent) 1px, transparent 1.2px);
+	background-size: 26px 26px;
+	mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+	-webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+
+/* ---------- Glass cards ---------- */
+.bgLightTint:is(.lrectangle, .searchbar, .resultBox, .hint, .search-engine),
+.todo-container {
+	border: 1px solid var(--shuru-edge);
+	box-shadow: var(--shuru-shadow);
+	backdrop-filter: blur(16px) saturate(150%);
+	-webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* ---------- Greeting + date ---------- */
+#userText {
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	background: linear-gradient(100deg, var(--darkerColor-blue), var(--darkColor-blue) 55%, var(--shuru-coral, #f25c54));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+	caret-color: var(--darkColor-blue);
+}
+body[data-bg="wallpaper"] #userText {
+	background: none;
+	-webkit-text-fill-color: currentColor;
+}
+#date { font-weight: 500; opacity: 0.8; letter-spacing: 0.02em; }
+
+/* ---------- Clock ---------- */
+#analogClock { filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--darkerColor-blue) 30%, transparent)); }
+#digitalClock { font-weight: 800; letter-spacing: -0.04em; }
+
+/* ---------- Search ---------- */
+.searchbar {
+	height: 68px;
+	border-radius: 999px;
+	transition: box-shadow 0.35s var(--shuru-ease), transform 0.35s var(--shuru-ease), outline 0.3s;
+}
+.searchbar:hover { transform: translateY(-2px); box-shadow: var(--shuru-shadow-hover); }
+.searchbar.active {
+	outline: 2px solid color-mix(in srgb, var(--darkColor-blue) 85%, transparent);
+	outline-offset: 0;
+	box-shadow: 0 0 0 7px color-mix(in srgb, var(--darkColor-blue) 18%, transparent), var(--shuru-shadow-hover);
+}
+#searchQ { font-weight: 500; font-size: 1.05rem; }
+.searchbar-content .searchControls button:not(#clearSearchButton) {
+	background: linear-gradient(135deg, var(--darkColor-blue), var(--darkerColor-blue)) !important;
+	border-radius: 999px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	box-shadow: 0 8px 18px -8px var(--darkerColor-blue);
+}
+.resultBox { border-radius: 26px; }
+
+/* ---------- Search engine chips ---------- */
+.search-engine, .searchWithCont .hint {
+	border-radius: 999px;
+	transition: transform 0.25s var(--shuru-ease), box-shadow 0.25s var(--shuru-ease);
+}
+.search-engine:hover, .searchWithCont .hint:hover { transform: translateY(-2px); box-shadow: var(--shuru-shadow-hover); }
+
+/* ---------- Weather card ---------- */
+.rightDiv .topDiv .lrectangle { border-radius: 28px; }
+
+/* ---------- Shortcuts: floating tiles ---------- */
+.shortcutsContainer { column-gap: 1.6rem; }
+.shortcutsContainer a, .shortcutsContainer .shortcut {
+	transition: transform 0.35s var(--shuru-ease), filter 0.35s var(--shuru-ease);
+}
+.shortcutsContainer a:hover, .shortcutsContainer .shortcut:hover {
+	transform: translateY(-7px) scale(1.05);
+	filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--darkerColor-blue) 40%, transparent));
+}
+.shortcutLogoContainer {
+	border-radius: 24px !important;
+	border: 1px solid var(--shuru-edge);
+	box-shadow: var(--shuru-shadow);
+}
+
+/* ---------- Panels ---------- */
+.menuBar, .todoListCont, .todo-container { box-shadow: var(--shuru-shadow); }
+.todolistitem { border-radius: 18px; transition: transform 0.25s var(--shuru-ease); }
+.todolistitem:hover { transform: translateX(4px); }
+
+/* ---------- Buttons ---------- */
+button { transition: transform 0.2s var(--shuru-ease), filter 0.2s; }
+button:hover { filter: brightness(1.05); }
+button:active { transform: scale(0.96); }
+
+/* ---------- Entrance motion ---------- */
+@keyframes shuru-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.leftDiv, .topDiv, .searchbar, .searchWithCont, .shortcutsContainer { animation: shuru-rise 0.7s var(--shuru-ease) both; }
+.topDiv { animation-delay: 0.05s; }
+.searchbar { animation-delay: 0.12s; }
+.searchWithCont { animation-delay: 0.18s; }
+.shortcutsContainer { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+}
