@@ -29,6 +29,7 @@ const I18N = {
     focusPh: "Set today's focus…",
     themeMode: "Theme", themeLight: "Light", themeDark: "Dark", themeSystem: "System",
     cardOpacity: "Card opacity",
+    shortcuts: "Shortcuts", aiTools: "AI tools",
     quotes: [
       "Every new tab is a new beginning.",
       "Small steps every day add up.",
@@ -69,6 +70,7 @@ const I18N = {
     focusPh: "আজকের লক্ষ্য লিখো…",
     themeMode: "থিম", themeLight: "হালকা", themeDark: "গাঢ়", themeSystem: "সিস্টেম",
     cardOpacity: "কার্ডের স্বচ্ছতা",
+    shortcuts: "শর্টকাট", aiTools: "এআই টুলস",
     quotes: [
       "প্রতিটি নতুন ট্যাবই একটি নতুন শুরু।",
       "প্রতিদিন ছোট ছোট পদক্ষেপই বড় হয়।",

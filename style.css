@@ -69,13 +69,19 @@ button { font-family: inherit; cursor: pointer; }
 }
 .brand { display: flex; align-items: center; gap: 9px; }
 .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: var(--shadow); }
-.brand span { font-size: 21px; font-weight: 600; letter-spacing: .5px; }
+.brand span {
+  font-size: 21px; font-weight: 800; letter-spacing: .5px;
+  background: linear-gradient(100deg, #4338b8, #5b4fe0 55%, #ff7a59);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
 .top-actions { display: flex; gap: 10px; }
 .icon-btn {
   width: 44px; height: 44px; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--outline);
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, .65);
   color: var(--on-surface); display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 34px -16px rgba(67, 56, 184, .55);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 .icon-btn:hover { background: var(--primary-soft); }
 
@@ -114,17 +120,18 @@ button { font-family: inherit; cursor: pointer; }
 }
 .clock-blob {
   width: 260px; height: 260px; background: var(--surface-solid);
-  border-radius: 62% 38% 58% 42% / 40% 58% 42% 60%;
+  border-radius: 58% 42% 60% 40% / 45% 60% 40% 55%;
   box-shadow: var(--shadow);
+  filter: drop-shadow(0 18px 22px rgba(67, 56, 184, .30));
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 16px;
   animation: blobMorph 14s ease-in-out infinite;
 }
 @keyframes blobMorph {
-  0%, 100% { border-radius: 62% 38% 58% 42% / 40% 58% 42% 60%; }
-  50% { border-radius: 40% 60% 38% 62% / 62% 40% 60% 38%; }
+  0%, 100% { border-radius: 58% 42% 60% 40% / 45% 60% 40% 55%; }
+  50% { border-radius: 42% 58% 38% 62% / 58% 42% 60% 40%; }
 }
-#digitalClock { font-size: clamp(64px, 11vw, 104px); font-weight: 300; line-height: 1; letter-spacing: -2px; }
+#digitalClock { font-size: clamp(64px, 11vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
 #clockAmPm { font-size: clamp(20px, 3vw, 30px); font-weight: 600; margin-left: 8px; }
 #analogClock { line-height: 0; }
 .ac-face { fill: var(--surface); stroke: var(--outline); stroke-width: 2; }
@@ -251,11 +258,13 @@ button { font-family: inherit; cursor: pointer; }
 .es-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .es-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  background: var(--surface); border: 1px solid var(--outline); border-radius: 999px;
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, .65); border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 10px 22px -12px rgba(67, 56, 184, .45);
+  transition: transform .25s cubic-bezier(.22, .9, .24, 1), box-shadow .25s cubic-bezier(.22, .9, .24, 1), background .2s;
   padding: 7px 14px; color: var(--on-surface); font-size: 13.5px; font-weight: 600;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
 }
-.es-pill:hover { background: var(--primary-soft); }
+.es-pill:hover { background: var(--primary-soft); transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 16px 28px -12px rgba(67, 56, 184, .55); }
 .es-pill img { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
 .es-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
@@ -325,6 +334,17 @@ button { font-family: inherit; cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* ---------- section labels ---------- */
+.sec-label {
+  font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--on-surface-2); margin-bottom: 12px;
+}
+
+/* ---------- buttons: press feedback ---------- */
+button { transition: transform .2s cubic-bezier(.22, .9, .24, 1), filter .2s, background .2s, box-shadow .2s; }
+button:hover { filter: brightness(1.05); }
+button:active { transform: scale(.96); }
+
 /* ---------- shortcuts ---------- */
 .shortcuts { width: 100%; margin-top: 36px; }
 .shortcut-grid {
@@ -338,7 +358,7 @@ button { font-family: inherit; cursor: pointer; }
 .shortcut:hover { background: var(--surface); }
 .sc-ico {
   position: relative;
-  width: 52px; height: 52px; border-radius: 50%; background: var(--surface);
+  width: 52px; height: 52px; border-radius: 24px; background: var(--surface);
   border: 1px solid rgba(255, 255, 255, .65);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 34px -16px rgba(67, 56, 184, .55);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
@@ -367,12 +387,14 @@ button { font-family: inherit; cursor: pointer; }
 .ai-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .ai-chip {
   display: flex; align-items: center; gap: 8px;
-  background: var(--surface); border: 1px solid var(--outline); border-radius: 999px;
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, .65); border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 10px 22px -12px rgba(67, 56, 184, .45);
+  transition: transform .25s cubic-bezier(.22, .9, .24, 1), box-shadow .25s cubic-bezier(.22, .9, .24, 1), background .2s;
   padding: 8px 16px 8px 9px; color: var(--on-surface); font-size: 14px; font-weight: 600;
   box-shadow: var(--shadow); text-decoration: none;
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
-.ai-chip:hover { background: var(--primary-soft); }
+.ai-chip:hover { background: var(--primary-soft); transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 16px 28px -12px rgba(67, 56, 184, .55); }
 .ai-dot { width: 26px; height: 26px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
 
 .quote { margin-top: 34px; font-size: 15px; font-style: italic; color: var(--on-surface-2); max-width: 560px; }
@@ -384,9 +406,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 .pill-btn {
   display: flex; align-items: center; gap: 6px;
-  background: var(--surface); border: 1px solid var(--outline); border-radius: 999px;
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, .65); border-radius: 999px;
   padding: 9px 16px; color: var(--on-surface); font-size: 14px; font-weight: 600;
-  box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 34px -16px rgba(67, 56, 184, .55);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 .pill-btn:hover { background: var(--primary-soft); }
 .count-badge { background: var(--primary); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 12px; }
@@ -435,6 +458,7 @@ button { font-family: inherit; cursor: pointer; }
 .drawer {
   position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 94vw);
   background: var(--surface-solid); box-shadow: -8px 0 28px rgba(0, 0, 0, .22);
+  border-left: 1px solid rgba(255, 255, 255, .65);
   padding: 22px; overflow-y: auto;
   animation: slideIn .25s ease;
 }
