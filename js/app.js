@@ -52,19 +52,18 @@ const THEMES = [
   { name: "Pink", c: "#c2185b" }, { name: "Purple", c: "#7c4dff" }
 ];
 const DEFAULT_SHORTCUTS = [
-  { name: "BTEB Results", url: "https://btebresults.com" },
-  { name: "Kazi Rifat", url: "https://kazirifat.pro.bd" },
+  { name: "BTEB Results", url: "https://btebresults.com", icon: "https://btebresults.com/favicon-96x96.png" },
+  { name: "Kazi Rifat", url: "https://kazirifat.pro.bd", icon: null },
   { name: "YouTube", url: "https://www.youtube.com" },
   { name: "Gmail", url: "https://mail.google.com" },
   { name: "Facebook", url: "https://www.facebook.com" },
   { name: "GitHub", url: "https://github.com" },
-  { name: "Drive", url: "https://drive.google.com" },
-  { name: "ChatGPT", url: "https://chat.openai.com" }
+  { name: "Drive", url: "https://drive.google.com", icon: "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" }
 ];
 const DEFAULTS = {
   lang: null, name: "", theme: "#6750a4", dark: false, clockStyle: "digital",
   hour24: false, engine: "google", city: "Dhaka", unit: "c",
-  wallpaper: "none", wallpaperData: "", lat: null, lon: null
+  wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0
 };
 
 let S = { ...DEFAULTS };
@@ -259,7 +258,9 @@ function renderShortcuts() {
     a.title = sc.name;
     const letter = (sc.name || "?").trim().charAt(0).toUpperCase();
     const h = hostOf(sc.url);
-    a.innerHTML = `<span class="sc-ico"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" onerror="this.remove()">${letter}</span><span class="sc-name"></span><button class="sc-edit" title="Edit">✎</button>`;
+    // icon: a URL overrides the favicon service; null means letter badge only.
+    const iconSrc = sc.icon === null ? "" : (sc.icon || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64`);
+    a.innerHTML = `<span class="sc-ico">${iconSrc ? `<img src="${iconSrc}" alt="" onerror="this.remove()">` : ""}${letter}</span><span class="sc-name"></span><button class="sc-edit" title="Edit">✎</button>`;
     a.querySelector(".sc-name").textContent = sc.name;
     a.querySelector(".sc-edit").onclick = e => { e.preventDefault(); e.stopPropagation(); openShortcutModal(i); };
     grid.appendChild(a);
@@ -469,6 +470,23 @@ async function init() {
   const savedTd = await DB.get("todos");
   if (Array.isArray(savedTd)) todos = savedTd;
 
+  // v2 shortcut logos: give saved shortcuts their proper icons and drop the
+  // ChatGPT shortcut (it already lives in the AI tools row).
+  if ((S.defaultsV || 0) < 2) {
+    const ICON_FIX = {
+      "btebresults.com": "https://btebresults.com/favicon-96x96.png",
+      "kazirifat.pro.bd": null,
+      "drive.google.com": "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png"
+    };
+    shortcuts = shortcuts
+      .filter(sc => !/chat\.openai\.com/i.test(sc.url || ""))
+      .map(sc => {
+        const fix = ICON_FIX[hostOf(sc.url)];
+        return fix === undefined ? sc : { ...sc, icon: fix };
+      });
+    S.defaultsV = 2;
+  }
+
   if (!S.lang) {
     S.lang = (navigator.language || "en").toLowerCase().startsWith("bn") ? "bn" : "en";
   }
@@ -510,8 +528,10 @@ async function init() {
     const name = $("scName").value.trim();
     const url = normUrl($("scUrl").value);
     if (!name || !url) return;
+    const old = editingSc >= 0 ? shortcuts[editingSc] : null;
+    const keepIcon = old && hostOf(old.url) === hostOf(url) && old.icon !== undefined ? { icon: old.icon } : {};
     if (editingSc < 0) shortcuts.push({ name, url });
-    else shortcuts[editingSc] = { name, url };
+    else shortcuts[editingSc] = { name, url, ...keepIcon };
     await saveAll(); renderShortcuts();
     $("shortcutModal").classList.add("hidden");
     toast(t("saved"));
