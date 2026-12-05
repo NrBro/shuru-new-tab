@@ -120,6 +120,11 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
 4. Click **Load unpacked** and choose the unzipped folder.
 5. Open a new tab — Shuru is your start page.
 
+<p align="center">
+  <img src="assets/install-chrome.png" alt="Chrome extensions page — Developer mode on, Load unpacked button visible" width="800">
+  <br><em>chrome://extensions with Developer mode on — click "Load unpacked" and choose the Shuru folder. Edge, Brave and Opera show the same page.</em>
+</p>
+
 > **Opera note:** Opera does not support replacing the default New Tab. As a workaround, set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page or set of pages** → add `chrome-extension://<your-extension-id>/index.html` (find the 32-character ID in `opera://extensions`).
 
 ### Firefox — temporary add-on
