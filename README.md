@@ -20,15 +20,16 @@ A fresh, beautiful new tab for your browser — clock, search, shortcuts, weathe
 
 ## ✨ Features
 
-- **Clock & greeting** — digital or analog clock, 12/24-hour, date and a greeting with your name
+- **Clock & greeting** — analog clock in a morphing blob or digital clock, 12/24-hour, date, a greeting with your name, and a one-line focus for today (click to edit)
 - **Smart search** — Google, DuckDuckGo, Bing, Brave, YouTube, Images, Reddit, Wikipedia and Quora, with live suggestions and voice search
 - **Shortcuts** — add, edit and delete your favourite sites; BTEB Results and kazirifat.vercel.app included by default
-- **AI tools** — ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, Meta AI, Grok and more, one click away
+- **Focus timer** — Pomodoro timer with a progress ring: 25-minute focus, 5/15-minute breaks, start/pause/reset
+- **AI tools** — 19 tools one click away: ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, Meta AI, Grok, Mistral, Notion AI, Midjourney, Runway, Canva, Gamma, Suno and more
 - **Live weather** — current temperature, feels-like, humidity and daily high/low via Open-Meteo — no API key needed
 - **To-do list** — pin what matters; done tasks clear at midnight, pinned ones reset to pending
 - **Bookmarks sidebar** — your browser bookmarks, one click away (extension only)
 - **Google apps** — Gmail, Drive, Docs, YouTube, Maps and Calendar in a popup
-- **Themes & wallpaper** — 8 colour themes, a custom colour picker, dark mode, daily photo or your own upload
+- **Themes & wallpaper** — 8 colour themes, a custom colour picker, light/dark/system mode, card opacity slider, daily photo or your own upload
 - **English & বাংলা** — full interface in English and Bangla, auto-detected from your browser
 - **Backup & reset** — export your setup as JSON, restore it anywhere, or reset in one click
 - **Private by design** — no account, no ads, no trackers; everything is stored in your browser

@@ -43,7 +43,14 @@ const AI_TOOLS = [
   { name: "Mistral", url: "https://chat.mistral.ai", c: "#ff7000", l: "Mi" },
   { name: "Qwen", url: "https://chat.qwen.ai", c: "#7c3aed", l: "Q" },
   { name: "DeepL", url: "https://www.deepl.com/translator", c: "#0f2b46", l: "De" },
-  { name: "Hugging Face", url: "https://huggingface.co/chat", c: "#ff9d0b", l: "HF" }
+  { name: "Hugging Face", url: "https://huggingface.co/chat", c: "#ff9d0b", l: "HF" },
+  { name: "Notion AI", url: "https://www.notion.so", c: "#000000", l: "N" },
+  { name: "Leonardo", url: "https://leonardo.ai", c: "#7c3aed", l: "Le" },
+  { name: "Midjourney", url: "https://www.midjourney.com", c: "#111111", l: "Mj" },
+  { name: "Runway", url: "https://runwayml.com", c: "#00c4b3", l: "Ru" },
+  { name: "Canva", url: "https://www.canva.com", c: "#00c4cc", l: "Ca" },
+  { name: "Gamma", url: "https://gamma.app", c: "#6c5ce7", l: "Ga" },
+  { name: "Suno", url: "https://suno.com", c: "#000000", l: "Su" }
 ];
 const THEMES = [
   { name: "Indigo", c: "#6750a4" }, { name: "Blue", c: "#1565c0" },
@@ -63,7 +70,8 @@ const DEFAULT_SHORTCUTS = [
 const DEFAULTS = {
   lang: null, name: "", theme: "#6750a4", dark: false, clockStyle: "analog",
   hour24: false, engine: "google", city: "Dhaka", unit: "c",
-  wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0
+  wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0,
+  focus: "", themeMode: "system", opacity: 82
 };
 
 let S = { ...DEFAULTS };
@@ -102,9 +110,13 @@ function applyTheme() {
   const root = document.documentElement.style;
   root.setProperty("--primary", S.theme);
   root.setProperty("--primary-soft", hexToRgba(S.theme, 0.14));
-  document.body.classList.toggle("dark", !!S.dark);
+  root.setProperty("--card-opacity", (S.opacity ?? 82) / 100);
+  const mode = S.themeMode || (S.dark ? "dark" : "light");
+  const dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark", dark);
   const cc = $("customColor"); if (cc) cc.value = S.theme;
-  const dm = $("darkModeToggle"); if (dm) dm.checked = !!S.dark;
+  const tm = $("themeModeSel"); if (tm) tm.value = mode;
+  const op = $("opacityRange"); if (op) op.value = S.opacity ?? 82;
   document.querySelectorAll(".theme-dot").forEach(d =>
     d.classList.toggle("active", d.dataset.color === S.theme));
   applyWallpaper();
@@ -184,6 +196,80 @@ function showQuote() {
   if (Array.isArray(q) && q.length) {
     $("quote").textContent = "“" + q[new Date().getDate() % q.length] + "”";
   }
+}
+
+/* ---------------- today's focus ---------------- */
+function renderTodayFocus() {
+  const el = $("focusText");
+  el.textContent = S.focus || t("focusPh");
+  el.style.opacity = S.focus ? "1" : ".65";
+}
+function bindTodayFocus() {
+  const line = $("todayFocus"), edit = $("focusEdit");
+  line.onclick = () => {
+    edit.value = S.focus || "";
+    line.classList.add("hidden"); edit.classList.remove("hidden"); edit.focus();
+  };
+  const save = () => {
+    S.focus = edit.value.trim();
+    edit.classList.add("hidden"); line.classList.remove("hidden");
+    renderTodayFocus(); saveAll();
+  };
+  edit.addEventListener("keydown", e => {
+    if (e.key === "Enter") save();
+    if (e.key === "Escape") { edit.classList.add("hidden"); line.classList.remove("hidden"); }
+  });
+  edit.addEventListener("blur", save);
+}
+
+/* ---------------- focus timer (pomodoro) ---------------- */
+const FOCUS_DUR = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+const RING_C = 2 * Math.PI * 26;
+let focusMode = "focus", focusLeft = FOCUS_DUR.focus, focusTimer = null;
+function renderFocus() {
+  const m = Math.floor(focusLeft / 60), s = focusLeft % 60;
+  $("focusTime").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  $("focusRingFg").style.strokeDashoffset = RING_C * (1 - focusLeft / FOCUS_DUR[focusMode]);
+  document.querySelectorAll(".focus-mode").forEach(b =>
+    b.classList.toggle("active", b.dataset.mode === focusMode));
+  $("focusStart").querySelector("span").textContent = focusTimer ? t("pause") : t("start");
+}
+function stopFocus() { if (focusTimer) { clearInterval(focusTimer); focusTimer = null; } }
+function setFocusMode(mode) {
+  stopFocus(); focusMode = mode; focusLeft = FOCUS_DUR[mode];
+  $("focusStatus").textContent = t("focusReady");
+  renderFocus();
+}
+function tickFocus() {
+  focusLeft--;
+  if (focusLeft <= 0) {
+    stopFocus();
+    const wasFocus = focusMode === "focus";
+    focusMode = wasFocus ? "short" : "focus";
+    focusLeft = FOCUS_DUR[focusMode];
+    $("focusStatus").textContent = t(wasFocus ? "focusDone" : "breakDone");
+    toast(t(wasFocus ? "focusDone" : "breakDone"));
+  }
+  renderFocus();
+}
+function bindFocus() {
+  document.querySelectorAll(".focus-mode").forEach(b =>
+    b.onclick = () => setFocusMode(b.dataset.mode));
+  $("focusStart").onclick = () => {
+    if (focusTimer) {
+      stopFocus();
+      $("focusStatus").textContent = t("focusPaused");
+    } else {
+      focusTimer = setInterval(tickFocus, 1000);
+      $("focusStatus").textContent = t(focusMode === "focus" ? "focusRunning" : "breakRunning");
+    }
+    renderFocus();
+  };
+  $("focusReset").onclick = () => {
+    stopFocus(); focusLeft = FOCUS_DUR[focusMode];
+    $("focusStatus").textContent = t("focusReady");
+    renderFocus();
+  };
 }
 
 /* ---------------- search ---------------- */
@@ -420,7 +506,8 @@ function bindPanels() {
 
 /* ---------------- settings bindings ---------------- */
 function bindSettings() {
-  $("darkModeToggle").onchange = e => { S.dark = e.target.checked; applyTheme(); saveAll(); };
+  $("themeModeSel").onchange = e => { S.themeMode = e.target.value; applyTheme(); saveAll(); };
+  $("opacityRange").oninput = e => { S.opacity = +e.target.value; applyTheme(); saveAll(); };
   $("customColor").oninput = e => { S.theme = e.target.value; applyTheme(); saveAll(); };
   $("clockStyleSel").onchange = e => { S.clockStyle = e.target.value; tickClock(); saveAll(); };
   $("hour24Toggle").onchange = e => { S.hour24 = e.target.checked; tickClock(); saveAll(); };
@@ -477,13 +564,15 @@ function bindSettings() {
 }
 function setLang(lang) {
   LANG = lang; S.lang = lang;
-  applyI18n(); showQuote(); renderShortcuts(); tickClock();
+  applyI18n(); showQuote(); renderShortcuts(); renderTodayFocus(); tickClock();
   $("langEn").classList.toggle("active", lang === "en");
   $("langBn").classList.toggle("active", lang === "bn");
   saveAll();
 }
 function syncSettingsForm() {
   $("clockStyleSel").value = S.clockStyle;
+  $("themeModeSel").value = S.themeMode || (S.dark ? "dark" : "light");
+  $("opacityRange").value = S.opacity ?? 82;
   $("hour24Toggle").checked = !!S.hour24;
   $("nameInput").value = S.name || "";
   $("cityInput").value = S.city || "";
@@ -532,6 +621,13 @@ async function init() {
     S.defaultsV = 3;
   }
 
+  // v4: theme mode (light/dark/system) + card opacity.
+  if ((S.defaultsV || 0) < 4) {
+    if (!S.themeMode) S.themeMode = S.dark ? "dark" : "light";
+    if (S.opacity == null) S.opacity = 82;
+    S.defaultsV = 4;
+  }
+
   if (!S.lang) {
     S.lang = (navigator.language || "en").toLowerCase().startsWith("bn") ? "bn" : "en";
   }
@@ -549,6 +645,9 @@ async function init() {
   showQuote();
   syncSettingsForm();
   buildClockFace();
+  renderTodayFocus(); bindTodayFocus();
+  renderFocus(); bindFocus();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   tickClock();
   setInterval(tickClock, 1000);
   setInterval(refreshWeather, 30 * 60 * 1000);
