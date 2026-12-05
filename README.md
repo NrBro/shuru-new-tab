@@ -114,7 +114,7 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
 1. Download the [stable release zip](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) above and unzip it (or clone the repository).
 2. Open the extensions page in your browser:
 
-   <img src="https://cdn.simpleicons.org/chrome" width="20"> **Chrome:** `chrome://extensions` · <img src="https://cdn.simpleicons.org/microsoftedge" width="20"> **Edge:** `edge://extensions` · <img src="https://cdn.simpleicons.org/brave" width="20"> **Brave:** `brave://extensions` · <img src="https://cdn.simpleicons.org/opera" width="20"> **Opera:** `opera://extensions`
+   <img src="assets/icons/chrome.svg" width="20"> **Chrome:** `chrome://extensions` · <img src="assets/icons/edge.svg" width="20"> **Edge:** `edge://extensions` · <img src="assets/icons/brave.svg" width="20"> **Brave:** `brave://extensions` · <img src="assets/icons/opera.svg" width="20"> **Opera:** `opera://extensions`
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unzipped folder.
 5. Open a new tab — Shuru is your start page.
@@ -131,7 +131,7 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
 
 ### Firefox
 
-<img src="https://cdn.simpleicons.org/firefox" width="20"> **Firefox** — install as a temporary add-on:
+<img src="assets/icons/firefox.svg" width="20"> **Firefox** — install as a temporary add-on:
 
 1. Download and unzip the [stable release zip](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) (or clone the repository).
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**.
