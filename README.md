@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot-sunrise.png" alt="Shuru New Tab — Sunrise look" width="800">
+  <img src="assets/poster.png" alt="Shuru — A new beginning, every tab" width="800">
 </p>
 
 <p align="center">
@@ -72,6 +72,10 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 - Plus Jakarta Sans and Hind Siliguri fonts, so Bangla text looks right
 
 ## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/screenshot-sunrise.png" alt="Shuru New Tab — Sunrise look" width="800">
+</p>
 
 | Shuru Pro — 5 looks, Bangla date, dock | Focus timer + daily focus |
 | --- | --- |
@@ -135,17 +139,17 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
 
 | Language | Code | Language | Code | Language | Code |
 | --- | --- | --- | --- | --- | --- |
-| Arabic — العربية | ar_SA | Armenian — Հայերեն | hy | Azerbaijani — Azərbaycanca | az |
-| Bangla — বাংলা | bn | Chinese (Simplified) — 简体中文 | zh | Chinese (Traditional) — 繁體中文 | zh_TW |
-| Czech — Čeština | cs | English | en | French — Français | fr |
-| German — Deutsch | de | Greek — Ελληνικά | el | Hindi — हिंदी | hi |
-| Hungarian — Magyar | hu | Indonesian — Bahasa Indonesia | idn | Italian — Italiano | it |
-| Japanese — 日本語 | ja | Korean — 한국어 | ko | Marathi — मराठी | mr |
-| Nepali — नेपाली | ne | Persian — فارسی | fa | Polish — Polski | pl |
-| Portuguese — Português | pt | Russian — Русский | ru | Slovenian — Slovenščina | sl |
-| Spanish — Español | es | Swedish — Svenska | sv | Tamil — தமிழ் | ta |
-| Thai — ภาษาไทย | th | Turkish — Türkçe | tr | Ukrainian — Українська | uk |
-| Urdu — اردو | ur | Uzbek — O'zbek | uz | Vietnamese — Tiếng Việt | vi |
+| <img src="https://flagcdn.com/sa.svg" width="20"> Arabic — العربية | ar_SA | <img src="https://flagcdn.com/am.svg" width="20"> Armenian — Հայերեն | hy | <img src="https://flagcdn.com/az.svg" width="20"> Azerbaijani — Azərbaycanca | az |
+| <img src="https://flagcdn.com/bd.svg" width="20"> Bangla — বাংলা | bn | <img src="https://flagcdn.com/cn.svg" width="20"> Chinese (Simplified) — 简体中文 | zh | <img src="https://flagcdn.com/tw.svg" width="20"> Chinese (Traditional) — 繁體中文 | zh_TW |
+| <img src="https://flagcdn.com/cz.svg" width="20"> Czech — Čeština | cs | <img src="https://flagcdn.com/us.svg" width="20"> English | en | <img src="https://flagcdn.com/fr.svg" width="20"> French — Français | fr |
+| <img src="https://flagcdn.com/de.svg" width="20"> German — Deutsch | de | <img src="https://flagcdn.com/gr.svg" width="20"> Greek — Ελληνικά | el | <img src="https://flagcdn.com/in.svg" width="20"> Hindi — हिंदी | hi |
+| <img src="https://flagcdn.com/hu.svg" width="20"> Hungarian — Magyar | hu | <img src="https://flagcdn.com/id.svg" width="20"> Indonesian — Bahasa Indonesia | idn | <img src="https://flagcdn.com/it.svg" width="20"> Italian — Italiano | it |
+| <img src="https://flagcdn.com/jp.svg" width="20"> Japanese — 日本語 | ja | <img src="https://flagcdn.com/kr.svg" width="20"> Korean — 한국어 | ko | <img src="https://flagcdn.com/in.svg" width="20"> Marathi — मराठी | mr |
+| <img src="https://flagcdn.com/np.svg" width="20"> Nepali — नेपाली | ne | <img src="https://flagcdn.com/ir.svg" width="20"> Persian — فارسی | fa | <img src="https://flagcdn.com/pl.svg" width="20"> Polish — Polski | pl |
+| <img src="https://flagcdn.com/br.svg" width="20"> Portuguese — Português | pt | <img src="https://flagcdn.com/ru.svg" width="20"> Russian — Русский | ru | <img src="https://flagcdn.com/si.svg" width="20"> Slovenian — Slovenščina | sl |
+| <img src="https://flagcdn.com/es.svg" width="20"> Spanish — Español | es | <img src="https://flagcdn.com/se.svg" width="20"> Swedish — Svenska | sv | <img src="https://flagcdn.com/in.svg" width="20"> Tamil — தமிழ் | ta |
+| <img src="https://flagcdn.com/th.svg" width="20"> Thai — ภาษาไทย | th | <img src="https://flagcdn.com/tr.svg" width="20"> Turkish — Türkçe | tr | <img src="https://flagcdn.com/ua.svg" width="20"> Ukrainian — Українська | uk |
+| <img src="https://flagcdn.com/pk.svg" width="20"> Urdu — اردو | ur | <img src="https://flagcdn.com/uz.svg" width="20"> Uzbek — O'zbek | uz | <img src="https://flagcdn.com/vn.svg" width="20"> Vietnamese — Tiếng Việt | vi |
 
 Translations come from the original MYNT project — see the translator credits in the [MYNT README](https://github.com/prem-k-r/MaterialYouNewTab#currently-supported-languages-33). New translations are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
