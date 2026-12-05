@@ -1,7 +1,7 @@
 /* Shuru – New Tab v2. Fresh stylesheet, Material You inspired. */
 :root {
-  --primary: #6750a4;
-  --primary-soft: rgba(103, 80, 164, .14);
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, .14);
   --card-opacity: .82;
   --surface: rgba(255, 255, 255, var(--card-opacity));
   --surface-solid: #ffffff;
@@ -10,7 +10,7 @@
   --outline: rgba(29, 27, 32, .12);
   --shadow: 0 8px 28px rgba(0, 0, 0, .14);
   --radius: 22px;
-  --bg: linear-gradient(160deg, #e8def8 0%, #fef7ff 55%, #d8e2ff 100%);
+  --bg: #dbeaf7;
   --font: "Poppins", "Segoe UI", system-ui, -apple-system, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
 }
 body.dark {
@@ -89,14 +89,14 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- hero: clock blob + weather card ---------- */
 .hero {
-  width: 100%; display: flex; gap: 24px; align-items: stretch; justify-content: center;
+  width: 100%; display: flex; gap: 24px; align-items: center; justify-content: center;
 }
 .hero-clock {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   min-width: 0;
 }
 .clock-blob {
-  width: 232px; height: 232px; background: var(--surface-solid);
+  width: 260px; height: 260px; background: var(--surface-solid);
   border-radius: 62% 38% 58% 42% / 40% 58% 42% 60%;
   box-shadow: var(--shadow);
   display: flex; align-items: center; justify-content: center;
@@ -112,8 +112,9 @@ button { font-family: inherit; cursor: pointer; }
 #analogClock { line-height: 0; }
 .ac-face { fill: var(--surface); stroke: var(--outline); stroke-width: 2; }
 .ac-tick { stroke: var(--on-surface); stroke-linecap: round; }
-.ac-hand { stroke: var(--on-surface); stroke-linecap: round; }
-.ac-hour { stroke-width: 5; } .ac-min { stroke-width: 3.5; } .ac-sec { stroke: var(--primary); stroke-width: 2; }
+.ac-hand { stroke: var(--primary); stroke-linecap: round; }
+.ac-hour { stroke-width: 7; } .ac-min { stroke-width: 5; }
+.ac-dot { fill: var(--primary); }
 .ac-dot { fill: var(--primary); }
 #dateLine { margin-top: 10px; font-size: 18px; color: var(--on-surface-2); }
 #greeting { margin-top: 4px; font-size: clamp(22px, 3.4vw, 30px); font-weight: 600; }
@@ -130,7 +131,7 @@ button { font-family: inherit; cursor: pointer; }
 .wc-cond { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .wc-desc { font-size: 15px; font-weight: 500; }
 .wc-city { font-size: 13px; color: var(--on-surface-2); }
-.wc-temp { margin-left: auto; font-size: 48px; font-weight: 600; line-height: 1; }
+.wc-temp { margin-left: auto; font-size: 48px; font-weight: 600; line-height: 1; color: var(--primary); }
 .wc-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .wc-pill {
   background: var(--primary-soft); border-radius: 999px; padding: 6px 13px;
@@ -150,7 +151,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- search ---------- */
 .search {
-  position: relative; width: 100%; max-width: 640px; margin-top: 30px;
+  position: relative; width: 100%; max-width: 640px; margin-top: 36px;
   display: flex; align-items: center; gap: 6px;
   background: var(--surface); border: 1px solid var(--outline);
   border-radius: 999px; padding: 6px 8px 6px 10px; box-shadow: var(--shadow);
@@ -212,7 +213,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- engine switch ---------- */
 .engine-switch {
-  margin-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center;
+  margin-top: 24px; display: flex; flex-direction: column; gap: 10px; align-items: center;
 }
 .es-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .es-label { font-size: 13px; font-weight: 600; color: var(--on-surface-2); }
@@ -243,7 +244,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- focus timer card ---------- */
 .focus-card {
-  width: 100%; max-width: 640px; margin-top: 24px;
+  width: 100%; max-width: 640px; margin-top: 32px;
   background: var(--surface); border: 1px solid var(--outline); border-radius: 26px;
   box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   padding: 14px 18px; display: flex; align-items: center; gap: 16px; text-align: left;
@@ -278,7 +279,7 @@ button { font-family: inherit; cursor: pointer; }
 .focus-btn.primary:hover { filter: brightness(1.12); }
 
 /* ---------- shortcuts ---------- */
-.shortcuts { width: 100%; margin-top: 30px; }
+.shortcuts { width: 100%; margin-top: 36px; }
 .shortcut-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
   gap: 10px; max-width: 760px; margin: 0 auto;
@@ -309,7 +310,7 @@ button { font-family: inherit; cursor: pointer; }
 .shortcut.add .sc-ico { border-style: dashed; background: transparent; box-shadow: none; font-size: 26px; }
 
 /* ---------- AI tools ---------- */
-.ai-tools { margin-top: 26px; width: 100%; }
+.ai-tools { margin-top: 34px; width: 100%; }
 .ai-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .ai-chip {
   display: flex; align-items: center; gap: 8px;
@@ -321,7 +322,7 @@ button { font-family: inherit; cursor: pointer; }
 .ai-chip:hover { background: var(--primary-soft); }
 .ai-dot { width: 26px; height: 26px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
 
-.quote { margin-top: 26px; font-size: 15px; font-style: italic; color: var(--on-surface-2); max-width: 560px; }
+.quote { margin-top: 34px; font-size: 15px; font-style: italic; color: var(--on-surface-2); max-width: 560px; }
 
 /* ---------- bottom bar ---------- */
 .bottombar {

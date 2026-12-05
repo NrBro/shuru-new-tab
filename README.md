@@ -20,7 +20,7 @@ A fresh, beautiful new tab for your browser — clock, search, shortcuts, weathe
 
 ## ✨ Features
 
-- **Clock & greeting** — analog clock in a morphing blob or digital clock, 12/24-hour, date, a greeting with your name, and a one-line focus for today (click to edit)
+- **Clock & greeting** — big analog clock in a morphing blob with thick blue hands (or digital clock), 12/24-hour, date, a greeting with your name, and a one-line focus for today (click to edit)
 - **Smart search** — Google, DuckDuckGo, Bing, Brave, YouTube, Images, Reddit, Wikipedia and Quora, with live suggestions and voice search
 - **Shortcuts** — add, edit and delete your favourite sites; BTEB Results and kazirifat.vercel.app included by default
 - **Focus timer** — Pomodoro timer with a progress ring: 25-minute focus, 5/15-minute breaks, start/pause/reset

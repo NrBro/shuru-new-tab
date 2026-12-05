@@ -53,7 +53,7 @@ const AI_TOOLS = [
   { name: "Suno", url: "https://suno.com", c: "#000000", l: "Su" }
 ];
 const THEMES = [
-  { name: "Indigo", c: "#6750a4" }, { name: "Blue", c: "#1565c0" },
+  { name: "Blue", c: "#2563eb" }, { name: "Deep Blue", c: "#1565c0" },
   { name: "Teal", c: "#00696d" }, { name: "Green", c: "#2e7d32" },
   { name: "Amber", c: "#8c4a03" }, { name: "Red", c: "#b3261e" },
   { name: "Pink", c: "#c2185b" }, { name: "Purple", c: "#7c4dff" }
@@ -68,9 +68,9 @@ const DEFAULT_SHORTCUTS = [
   { name: "Drive", url: "https://drive.google.com", icon: "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" }
 ];
 const DEFAULTS = {
-  lang: null, name: "", theme: "#6750a4", dark: false, clockStyle: "analog",
+  lang: null, name: "", theme: "#2563eb", dark: false, clockStyle: "analog",
   hour24: false, engine: "google", city: "Dhaka", unit: "c",
-  wallpaper: "daily", wallpaperData: "", lat: null, lon: null, defaultsV: 0,
+  wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0,
   focus: "", themeMode: "system", opacity: 82
 };
 
@@ -149,19 +149,6 @@ function renderThemes() {
 }
 
 /* ---------------- clock / greeting / date / quote ---------------- */
-function buildClockFace() {
-  const g = $("acTicks");
-  if (!g) return;
-  for (let i = 0; i < 12; i++) {
-    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    l.setAttribute("x1", "50"); l.setAttribute("y1", "4");
-    l.setAttribute("x2", "50"); l.setAttribute("y2", i % 3 === 0 ? "12" : "8");
-    l.setAttribute("class", "ac-tick");
-    l.setAttribute("stroke-width", i % 3 === 0 ? "3" : "2");
-    l.setAttribute("transform", `rotate(${i * 30} 50 50)`);
-    g.appendChild(l);
-  }
-}
 function tickClock() {
   const now = new Date();
   const locale = LANG === "bn" ? "bn-BD" : "en-US";
@@ -179,11 +166,9 @@ function tickClock() {
   $("clockBlob").classList.toggle("hidden", !showAnalog);
   if (showAnalog) {
     const hDeg = ((h % 12) + now.getMinutes() / 60) * 30;
-    const mDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
-    const sDeg = now.getSeconds() * 6;
+    const mDeg = now.getMinutes() * 6;
     $("acHour").setAttribute("transform", `rotate(${hDeg} 50 50)`);
     $("acMin").setAttribute("transform", `rotate(${mDeg} 50 50)`);
-    $("acSec").setAttribute("transform", `rotate(${sDeg} 50 50)`);
   }
   let key = "goodNight";
   if (h >= 5 && h < 12) key = "goodMorning";
@@ -627,10 +612,11 @@ async function init() {
     if (S.opacity == null) S.opacity = 82;
     S.defaultsV = 4;
   }
-  // v5: photo wallpaper is now the default (the old flat default looked bare).
-  if ((S.defaultsV || 0) < 5) {
-    if (S.wallpaper === "none") S.wallpaper = "daily";
-    S.defaultsV = 5;
+  // v6: flat sky-blue ground + blue accent (the original's look); undo the photo-wallpaper default.
+  if ((S.defaultsV || 0) < 6) {
+    if (S.theme === "#6750a4") S.theme = "#2563eb";
+    if (S.wallpaper === "daily") S.wallpaper = "none";
+    S.defaultsV = 6;
   }
 
   if (!S.lang) {
@@ -649,7 +635,6 @@ async function init() {
   renderTodos();
   showQuote();
   syncSettingsForm();
-  buildClockFace();
   renderTodayFocus(); bindTodayFocus();
   renderFocus(); bindFocus();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);

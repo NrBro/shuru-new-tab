@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="wallpaper"></div>
@@ -39,13 +39,11 @@
     <div class="hero-clock">
       <div id="clockBlob" class="clock-blob">
         <div id="analogClock">
-          <svg viewBox="0 0 100 100" width="164" height="164">
+          <svg viewBox="0 0 100 100" width="180" height="180">
             <circle cx="50" cy="50" r="48" class="ac-face"/>
-            <g id="acTicks"></g>
             <line id="acHour" x1="50" y1="50" x2="50" y2="28" class="ac-hand ac-hour"/>
             <line id="acMin" x1="50" y1="50" x2="50" y2="18" class="ac-hand ac-min"/>
-            <line id="acSec" x1="50" y1="50" x2="50" y2="14" class="ac-hand ac-sec"/>
-            <circle cx="50" cy="50" r="3" class="ac-dot"/>
+            <circle cx="50" cy="50" r="4.5" class="ac-dot"/>
           </svg>
         </div>
       </div>
@@ -196,7 +194,7 @@
       <button id="resetBtn" class="mini-btn danger" data-i18n="resetAll">Reset all</button>
     </div>
 
-    <p class="about">Shuru 1.2.0 · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.vercel.app" target="_blank" rel="noopener">Kazi Rifat</a> · <a href="https://github.com/NrBro/shuru-new-tab" target="_blank" rel="noopener">GitHub</a><br><span data-i18n="privacyNote">All data stays in your browser. Weather by Open-Meteo.</span></p>
+    <p class="about">Shuru 1.3.0 · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.vercel.app" target="_blank" rel="noopener">Kazi Rifat</a> · <a href="https://github.com/NrBro/shuru-new-tab" target="_blank" rel="noopener">GitHub</a><br><span data-i18n="privacyNote">All data stays in your browser. Weather by Open-Meteo.</span></p>
   </aside>
 </div>
 
@@ -217,6 +215,6 @@
 
 <script src="js/i18n.js?v=5"></script>
 <script src="js/weather.js?v=5"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
