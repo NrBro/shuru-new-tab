@@ -95,11 +95,11 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 
 **Try it first:** https://nrbro.github.io/shuru-new-tab/ (the demo shows the page in your browser; extension features such as bookmarks need the installed extension).
 
-**From the store:** Chrome Web Store (link coming soon).
-
 ### Download
 
-Clone the repository:
+**Stable release (recommended)** — [**shuru-new-tab-2.0.0.zip**](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) (455 KB) from [v2.0.0](https://github.com/NrBro/shuru-new-tab/releases/tag/v2.0.0). Unzip it and load it unpacked (steps below).
+
+**Development version** — clone the repository:
 
 ```bash
 git clone https://github.com/NrBro/shuru-new-tab.git
@@ -107,14 +107,14 @@ git clone https://github.com/NrBro/shuru-new-tab.git
 
 Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Download-ZIP-blue.svg)](https://github.com/NrBro/shuru-new-tab/archive/refs/heads/main.zip)
 
-### Chrome / Edge / Brave / Opera — load unpacked
+**From the store:** Chrome Web Store, Edge Add-ons and Firefox Add-ons — links coming soon.
 
-1. Download or clone this repository and unzip it if needed.
+### Chromium-based browsers — Chrome, Edge, Brave, Opera
+
+1. Download the [stable release zip](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) above and unzip it (or clone the repository).
 2. Open the extensions page in your browser:
-   - Chrome: `chrome://extensions`
-   - Edge: `edge://extensions`
-   - Brave: `brave://extensions`
-   - Opera: `opera://extensions`
+
+   <img src="https://cdn.simpleicons.org/chrome" width="20"> **Chrome:** `chrome://extensions` · <img src="https://cdn.simpleicons.org/microsoftedge" width="20"> **Edge:** `edge://extensions` · <img src="https://cdn.simpleicons.org/brave" width="20"> **Brave:** `brave://extensions` · <img src="https://cdn.simpleicons.org/opera" width="20"> **Opera:** `opera://extensions`
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unzipped folder.
 5. Open a new tab — Shuru is your start page.
@@ -124,11 +124,16 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
   <br><em>Shuru New Tab 2.0.0 installed and enabled, with Developer mode on. Edge, Brave and Opera show the same page.</em>
 </p>
 
-> **Opera note:** Opera does not support replacing the default New Tab. As a workaround, set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page or set of pages** → add `chrome-extension://<your-extension-id>/index.html` (find the 32-character ID in `opera://extensions`).
+> [!NOTE]
+> **Opera** does not support replacing the default New Tab. As a workaround, set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page or set of pages** → add `chrome-extension://<your-extension-id>/index.html` (find the 32-character ID in `opera://extensions`). To open Shuru in a new tab, bookmark that page and open the bookmark, or duplicate an open Shuru tab.
 
-### Firefox — temporary add-on
+**Check it worked:** open a new tab — you should see the Shuru page. If you see the old new tab instead, go back to the extensions page and make sure Shuru's toggle is on.
 
-1. Download and unzip this repository.
+### Firefox
+
+<img src="https://cdn.simpleicons.org/firefox" width="20"> **Firefox** — install as a temporary add-on:
+
+1. Download and unzip the [stable release zip](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) (or clone the repository).
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**.
 3. Choose `manifest.json` inside the folder. (Temporary add-ons are removed when Firefox restarts; the store listing is coming soon.)
 
