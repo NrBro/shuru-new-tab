@@ -96,7 +96,7 @@ button { font-family: inherit; cursor: pointer; }
   min-width: 0;
 }
 .clock-blob {
-  width: 216px; height: 216px; background: var(--surface-solid);
+  width: 232px; height: 232px; background: var(--surface-solid);
   border-radius: 62% 38% 58% 42% / 40% 58% 42% 60%;
   box-shadow: var(--shadow);
   display: flex; align-items: center; justify-content: center;
@@ -111,7 +111,7 @@ button { font-family: inherit; cursor: pointer; }
 #clockAmPm { font-size: clamp(20px, 3vw, 30px); font-weight: 600; margin-left: 8px; }
 #analogClock { line-height: 0; }
 .ac-face { fill: var(--surface); stroke: var(--outline); stroke-width: 2; }
-.ac-tick { stroke: var(--on-surface-2); stroke-linecap: round; }
+.ac-tick { stroke: var(--on-surface); stroke-linecap: round; }
 .ac-hand { stroke: var(--on-surface); stroke-linecap: round; }
 .ac-hour { stroke-width: 5; } .ac-min { stroke-width: 3.5; } .ac-sec { stroke: var(--primary); stroke-width: 2; }
 .ac-dot { fill: var(--primary); }

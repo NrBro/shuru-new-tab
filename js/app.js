@@ -70,7 +70,7 @@ const DEFAULT_SHORTCUTS = [
 const DEFAULTS = {
   lang: null, name: "", theme: "#6750a4", dark: false, clockStyle: "analog",
   hour24: false, engine: "google", city: "Dhaka", unit: "c",
-  wallpaper: "none", wallpaperData: "", lat: null, lon: null, defaultsV: 0,
+  wallpaper: "daily", wallpaperData: "", lat: null, lon: null, defaultsV: 0,
   focus: "", themeMode: "system", opacity: 82
 };
 
@@ -155,9 +155,9 @@ function buildClockFace() {
   for (let i = 0; i < 12; i++) {
     const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
     l.setAttribute("x1", "50"); l.setAttribute("y1", "4");
-    l.setAttribute("x2", "50"); l.setAttribute("y2", i % 3 === 0 ? "11" : "8");
+    l.setAttribute("x2", "50"); l.setAttribute("y2", i % 3 === 0 ? "12" : "8");
     l.setAttribute("class", "ac-tick");
-    l.setAttribute("stroke-width", i % 3 === 0 ? "2.5" : "1.5");
+    l.setAttribute("stroke-width", i % 3 === 0 ? "3" : "2");
     l.setAttribute("transform", `rotate(${i * 30} 50 50)`);
     g.appendChild(l);
   }
@@ -626,6 +626,11 @@ async function init() {
     if (!S.themeMode) S.themeMode = S.dark ? "dark" : "light";
     if (S.opacity == null) S.opacity = 82;
     S.defaultsV = 4;
+  }
+  // v5: photo wallpaper is now the default (the old flat default looked bare).
+  if ((S.defaultsV || 0) < 5) {
+    if (S.wallpaper === "none") S.wallpaper = "daily";
+    S.defaultsV = 5;
   }
 
   if (!S.lang) {
