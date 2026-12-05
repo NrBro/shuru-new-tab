@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>শুরু — "a new beginning."</strong><br>
-  A calm, beautiful start page for every new tab — clock, weather, search, shortcuts, and a focus toolkit built in.
+  A calm emerald-and-coral new tab page for Chrome, Edge, Brave and Firefox. Search, shortcuts, weather, to-do, focus timer, quick notes, Bangla date, a command palette and your own themes, all in one start page.
 </p>
 
 <p align="center">
@@ -36,24 +36,34 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 
 | Feature | What it does |
 | --- | --- |
-| 🎨 **5 looks** | Sunrise, Aurora, Minimal, Bento, Paper — one click restyles the whole page |
-| ⏱ **Focus timer** | Pomodoro-style focus and break sessions, with a session count |
-| 🎯 **Daily focus** | One main goal for today, shown under the date |
-| 📝 **Quick notes** | Write anything — it saves itself |
-| 📅 **Bangla date** | Today's Bengali calendar date (বঙ্গাব্দ), with the season |
-| 🧘 **Zen mode** | Hide everything except the clock |
-| ⌨️ **Command palette** | `Ctrl`/`Cmd` + `K` — run a command, open a shortcut, or find anything |
+| ⏱ **Focus timer** | Pomodoro timer with focus and break modes, sound, tab-title countdown and a daily session count |
+| 📝 **Quick notes** | A notes panel that saves by itself and stays in sync across open tabs |
+| 🎯 **Daily focus** | Write one main goal for today under the date and tick it off |
+| 📅 **Bangla date** | Today's বঙ্গাব্দ date and season next to the normal date |
+| ⌨️ **Command palette** | Press `Ctrl + K` (`Cmd + K` on Mac) to run actions, switch looks, open a shortcut, open a URL or search the web |
+| 🧘 **Zen mode** | Press `Alt + Z` for a calm screen with only the clock and your goal. `Esc` to leave |
+| 🎨 **5 looks** | Sunrise, Aurora, Minimal, Bento and Paper |
+| 🖼 **2 home layouts** | Classic (clock on the left) and Studio (everything centered) |
 
 ## Everyday features
 
-- 🕐 **Clock & date** — analog clock in a soft organic blob, digital time, greeting
+- 🕐 **Clock & date** — analog clock, digital time, greeting
 - 🌤 **Weather** — current conditions, feels-like temperature, humidity, high/low (WeatherAPI — works out of the box; add your own free key in Settings, see `docs/Get_WeatherAPI_Key.html`)
-- 🔍 **Search** — 10 engines and sites with suggestions and voice search
+- 🔍 **Search** — with your default engine or Google, DuckDuckGo, Bing, Brave and more, with suggestions and voice search
 - 🔗 **Shortcuts** — your favourite sites in one row, with favicons and an add/edit menu
 - ⭐ **Bookmarks sidebar, to-do list, Google Apps grid** — all one click away
 - 🤖 **AI tools** — ChatGPT, Gemini, Claude, DeepSeek, Copilot and more, plus your own custom tools
+- 🎨 **Custom colours and your own wallpaper**
 - 🌍 **33 languages** — including বাংলা, हिन्दी, العربية and more
 - 💾 **Backup & restore** — export your settings as a file, restore them anywhere
+
+## 🎨 Design
+
+- Round clock dial with hour and minute ticks and a coral second hand
+- Square green weather tile, rounded digital clock
+- Emerald and coral colours, light and dark mode
+- Settings "Control Center": a floating panel with section chips, labelled cards and compact switches
+- Plus Jakarta Sans and Hind Siliguri fonts, so Bangla text looks right
 
 ## 📸 Screenshots
 
@@ -76,7 +86,9 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 
 **Try it first:** https://nrbro.github.io/shuru-new-tab/ (the demo shows the page in your browser; extension features such as bookmarks need the installed extension).
 
-### Chrome / Edge — load unpacked
+**From the store:** Chrome Web Store (link coming soon).
+
+### Chrome / Edge / Brave — load unpacked
 
 1. Download this repository (**Code → Download ZIP**) and unzip it.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
@@ -89,29 +101,29 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**.
 3. Choose `manifest.json` inside the folder. (Temporary add-ons are removed when Firefox restarts; the store listing is coming soon.)
 
-> **Chrome Web Store:** coming soon. The store listing (description, screenshots, promo art) is ready — see the release notes when it goes live.
+## 🗂 Project layout
+
+- `index.html`, `style.css`: page structure and base styles
+- `shuru.css`, `shuru-pro.css`: Shuru's own styles (colours, clock, weather tile, settings panel, looks, layouts)
+- `scripts/shuru-pro.js`: Shuru Pro features (timer, notes, daily focus, Bangla date, command palette, zen mode, layouts)
+- `scripts/`: the rest of the page logic
+- `locales/`: translations
 
 ## 🔒 Privacy
 
-Shuru keeps your data on your own device — shortcuts, to-dos, notes, settings and focus sessions are stored locally (browser storage) and never sent to us.
-
-The page contacts only the services it needs to work:
-
-- **WeatherAPI** — weather data (when you use the weather card)
-- **Your chosen search engine** — search suggestions as you type
-- **Google's favicon service** — site icons for shortcuts
-
-Full policy: [privacy-policy.html](privacy-policy.html)
+No accounts, no analytics, no tracking. Your settings stay in your browser. Optional features (weather, search suggestions, bookmarks, random wallpaper, quotes) contact the services listed in the [privacy policy](privacy-policy.html) only when you turn them on or use them.
 
 ## 🙏 Credits
 
 Shuru New Tab is a modified version of **Material You New Tab (MYNT)** by Prem (Copyright © 2024–2026 Prem, 2023–2025 XengShi) — https://github.com/prem-k-r/MaterialYouNewTab
 
-Modifications in this version: the Sunrise Glass style layer, the Shuru Pro feature set (looks, focus timer, quick notes, daily focus, Bangla date, zen mode, command palette), new icons, and rebranding. See [NOTICE](NOTICE) for the full list.
+Thank you to the original authors.
+
+Modifications in this version: a new visual identity (clock dial, weather tile, emerald and coral colours, settings "Control Center"), the Shuru Pro feature set (looks, focus timer, quick notes, daily focus, Bangla date, zen mode, command palette, Studio layout), new icons, and rebranding. See [NOTICE](NOTICE) for the full list.
 
 ## 📄 License
 
-Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE), the same as the original project. If you distribute this, keep the source available and keep the copyright notices in `LICENSE` and `NOTICE`.
 
 ## 👤 Author
 
