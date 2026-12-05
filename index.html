@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuru – New Tab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wallpaper"></div>
+
+<header class="topbar">
+  <button id="weatherCard" class="weather" title="Weather">
+    <span id="weatherIcon" class="w-icon">⛅</span>
+    <span class="w-text">
+      <span id="weatherTemp">--°</span>
+      <span id="weatherCity">Dhaka</span>
+    </span>
+    <span id="weatherDesc" class="w-desc"></span>
+  </button>
+  <div class="top-actions">
+    <button id="appsBtn" class="icon-btn" title="Google apps" aria-label="Google apps">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+    </button>
+    <button id="menuBtn" class="icon-btn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-2-3.4a.5.5 0 0 0-.6-.2l-2.4 1a7.6 7.6 0 0 0-1.7-1L14.4 2a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l2 3.4a.5.5 0 0 0 .6.2l2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1a.5.5 0 0 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Google apps popup -->
+<div id="appsMenu" class="popup hidden">
+  <a href="https://mail.google.com" target="_blank" rel="noopener"><span class="app-ico gmail">M</span>Gmail</a>
+  <a href="https://drive.google.com" target="_blank" rel="noopener"><span class="app-ico drive">▸</span>Drive</a>
+  <a href="https://docs.google.com" target="_blank" rel="noopener"><span class="app-ico docs">≡</span>Docs</a>
+  <a href="https://www.youtube.com" target="_blank" rel="noopener"><span class="app-ico yt">▶</span>YouTube</a>
+  <a href="https://maps.google.com" target="_blank" rel="noopener"><span class="app-ico maps">◎</span>Maps</a>
+  <a href="https://calendar.google.com" target="_blank" rel="noopener"><span class="app-ico cal">31</span>Calendar</a>
+</div>
+
+<main class="center">
+  <div id="clockWrap">
+    <div id="digitalClock">
+      <span id="clockTime">--:--</span><span id="clockAmPm"></span>
+    </div>
+    <div id="analogClock" class="hidden">
+      <svg viewBox="0 0 100 100" width="150" height="150">
+        <circle cx="50" cy="50" r="48" class="ac-face"/>
+        <line id="acHour" x1="50" y1="50" x2="50" y2="28" class="ac-hand ac-hour"/>
+        <line id="acMin" x1="50" y1="50" x2="50" y2="18" class="ac-hand ac-min"/>
+        <line id="acSec" x1="50" y1="50" x2="50" y2="14" class="ac-hand ac-sec"/>
+        <circle cx="50" cy="50" r="3" class="ac-dot"/>
+      </svg>
+    </div>
+    <div id="dateLine">—</div>
+    <div id="greeting">Good morning</div>
+  </div>
+
+  <form id="searchForm" class="search" autocomplete="off">
+    <button type="button" id="engineBtn" class="engine-btn" title="Search engine">
+      <img id="engineIcon" src="https://www.google.com/s2/favicons?domain=google.com&sz=32" alt="">
+      <span id="engineName">Google</span><span class="caret">▾</span>
+    </button>
+    <input id="searchInput" type="text" placeholder="Search the web" aria-label="Search">
+    <button type="button" id="micBtn" class="mic-btn" title="Voice search" aria-label="Voice search">🎙️</button>
+    <button type="submit" class="go-btn" aria-label="Search">⌕</button>
+    <div id="engineMenu" class="engine-menu hidden"></div>
+  </form>
+
+  <section class="shortcuts">
+    <div id="shortcutGrid" class="shortcut-grid"></div>
+  </section>
+
+  <section class="ai-tools">
+    <div id="aiToolsRow" class="ai-row"></div>
+  </section>
+
+  <p id="quote" class="quote"></p>
+</main>
+
+<footer class="bottombar">
+  <button id="todoBtn" class="pill-btn">☑ <span data-i18n="todo">To-do</span> <span id="todoCount" class="count-badge hidden">0</span></button>
+  <button id="bookmarkBtn" class="pill-btn">★ <span data-i18n="bookmarks">Bookmarks</span></button>
+  <span class="credit">Shuru · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.pro.bd" target="_blank" rel="noopener">Kazi Rifat</a></span>
+</footer>
+
+<!-- To-do panel -->
+<div id="todoPanel" class="side-panel hidden">
+  <div class="panel-head"><h2 data-i18n="todo">To-do</h2><button class="icon-btn close-panel" data-close="todoPanel">✕</button></div>
+  <form id="todoForm"><input id="todoInput" type="text" data-i18n-ph="todoPh" placeholder="Add a task…" maxlength="120"><button type="submit">＋</button></form>
+  <ul id="todoList"></ul>
+  <p class="panel-note" data-i18n="todoNote">Pinned tasks stay. Others clear at midnight.</p>
+</div>
+
+<!-- Bookmarks panel -->
+<div id="bookmarkPanel" class="side-panel hidden">
+  <div class="panel-head"><h2 data-i18n="bookmarks">Bookmarks</h2><button class="icon-btn close-panel" data-close="bookmarkPanel">✕</button></div>
+  <div id="bookmarkList" class="bookmark-list"></div>
+  <p id="bookmarkEmpty" class="panel-note hidden" data-i18n="noBookmarks">No bookmarks yet — or bookmarks are not available on this page.</p>
+</div>
+
+<!-- Settings modal -->
+<div id="settingsModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="panel-head"><h2 data-i18n="settings">Settings</h2><button class="icon-btn close-panel" data-close="settingsModal">✕</button></div>
+
+    <h3 data-i18n="appearance">Appearance</h3>
+    <div id="themeRow" class="theme-row"></div>
+    <label class="row"><span data-i18n="customColor">Custom color</span><input type="color" id="customColor" value="#6750a4"></label>
+    <label class="row"><span data-i18n="darkMode">Dark mode</span><input type="checkbox" id="darkModeToggle"></label>
+    <label class="row"><span data-i18n="clockStyle">Clock style</span>
+      <select id="clockStyleSel"><option value="digital">Digital</option><option value="analog">Analog</option></select>
+    </label>
+    <label class="row"><span data-i18n="hourFormat">24-hour clock</span><input type="checkbox" id="hour24Toggle"></label>
+
+    <h3 data-i18n="wallpaper">Wallpaper</h3>
+    <div class="btn-row">
+      <button id="wpNone" class="mini-btn" data-i18n="wpNone">None</button>
+      <button id="wpDaily" class="mini-btn" data-i18n="wpDaily">Daily photo</button>
+      <label class="mini-btn" for="wpUpload" data-i18n="wpUpload">Upload…</label>
+      <input type="file" id="wpUpload" accept="image/*" hidden>
+    </div>
+
+    <h3 data-i18n="language">Language</h3>
+    <div class="btn-row">
+      <button id="langEn" class="mini-btn">English</button>
+      <button id="langBn" class="mini-btn">বাংলা</button>
+    </div>
+
+    <h3 data-i18n="personal">Personal</h3>
+    <label class="row"><span data-i18n="yourName">Your name</span><input type="text" id="nameInput" maxlength="30" placeholder="Rifat"></label>
+
+    <h3 data-i18n="weather">Weather</h3>
+    <label class="row"><span data-i18n="city">City</span><input type="text" id="cityInput" maxlength="60" placeholder="Dhaka"></label>
+    <label class="row"><span data-i18n="unit">Unit</span>
+      <select id="unitSel"><option value="c">°C</option><option value="f">°F</option></select>
+    </label>
+    <div class="btn-row"><button id="locateBtn" class="mini-btn" data-i18n="useMyLocation">Use my location</button></div>
+
+    <h3 data-i18n="data">Data</h3>
+    <div class="btn-row">
+      <button id="backupBtn" class="mini-btn" data-i18n="backup">Backup</button>
+      <label class="mini-btn" for="restoreFile" data-i18n="restore">Restore…</label>
+      <input type="file" id="restoreFile" accept="application/json" hidden>
+      <button id="resetBtn" class="mini-btn danger" data-i18n="resetAll">Reset all</button>
+    </div>
+
+    <p class="about">Shuru 1.0.0 · <span data-i18n="madeBy">made by</span> <a href="https://kazirifat.pro.bd" target="_blank" rel="noopener">Kazi Rifat</a> · <a href="https://github.com/NrBro/shuru-new-tab" target="_blank" rel="noopener">GitHub</a><br><span data-i18n="privacyNote">All data stays in your browser. Weather by Open-Meteo.</span></p>
+  </div>
+</div>
+
+<!-- Shortcut editor modal -->
+<div id="shortcutModal" class="modal-overlay hidden">
+  <div class="modal small">
+    <div class="panel-head"><h2 id="scModalTitle">Add shortcut</h2><button class="icon-btn close-panel" data-close="shortcutModal">✕</button></div>
+    <label class="row"><span data-i18n="name">Name</span><input type="text" id="scName" maxlength="24" placeholder="BTEB Results"></label>
+    <label class="row"><span>URL</span><input type="text" id="scUrl" placeholder="https://btebresults.com"></label>
+    <div class="btn-row">
+      <button id="scSave" class="mini-btn primary">Save</button>
+      <button id="scDelete" class="mini-btn danger hidden">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
