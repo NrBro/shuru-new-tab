@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="favicon/icon128.png" alt="Shuru logo" width="120" height="120">
+  <img src="assets/poster.png" alt="Shuru — A new beginning, every tab" width="800">
 </p>
-
-<h1 align="center">Shuru New Tab</h1>
 
 <p align="center">
   <strong>শুরু — "a new beginning."</strong><br>
@@ -14,12 +12,16 @@
   <img src="https://img.shields.io/badge/version-2.0.0-blue?style=for-the-badge" alt="Version 2.0.0">
   <img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" alt="License: GPL-3.0">
   <a href="https://github.com/NrBro/shuru-new-tab/stargazers"><img src="https://img.shields.io/github/stars/NrBro/shuru-new-tab?style=for-the-badge" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/github/last-commit/NrBro/shuru-new-tab?style=for-the-badge" alt="Last commit">
-  <img src="https://img.shields.io/github/contributors/NrBro/shuru-new-tab?style=for-the-badge" alt="Contributors">
 </p>
 
 <p align="center">
-  <img src="assets/poster.png" alt="Shuru — A new beginning, every tab" width="800">
+  <a href="#-shuru-pro--built-in">Features</a> •
+  <a href="#-install">Install</a> •
+  <a href="#-supported-languages-33">Languages</a> •
+  <a href="#-contributing">Contributing</a> •
+  <a href="#-issues-and-support">Issues</a> •
+  <a href="#-privacy">Privacy</a> •
+  <a href="#-license">License</a>
 </p>
 
 <p align="center">
@@ -83,14 +85,11 @@ It is also made with Bangladeshi users in mind: the **Bengali calendar date (ব
 
 ## ⌨️ Keyboard shortcuts
 
-| Keys | Action |
-| --- | --- |
-| `Ctrl` / `Cmd` + `K` | Command palette |
-| `Alt` + `B` | Bookmarks |
-| `Alt` + `A` | AI tools |
-| `Alt` + `T` | To-do list |
-| `Alt` + `O` | Settings |
-| `Alt` + `Z` | Zen mode |
+| Keys | Action | Keys | Action |
+| --- | --- | --- | --- |
+| `Ctrl` / `Cmd` + `K` | Command palette | `Alt` + `B` | Bookmarks |
+| `Alt` + `A` | AI tools | `Alt` + `T` | To-do list |
+| `Alt` + `O` | Settings | `Alt` + `Z` | Zen mode |
 
 ## 🚀 Install
 
@@ -121,8 +120,8 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
 5. Open a new tab — Shuru is your start page.
 
 <p align="center">
-  <img src="assets/install-chrome.png" alt="Chrome extensions page — Developer mode on, Load unpacked button visible" width="800">
-  <br><em>chrome://extensions with Developer mode on — click "Load unpacked" and choose the Shuru folder. Edge, Brave and Opera show the same page.</em>
+  <img src="assets/install-chrome.png" alt="Shuru New Tab 2.0.0 installed and enabled in Chrome" width="800">
+  <br><em>Shuru New Tab 2.0.0 installed and enabled, with Developer mode on. Edge, Brave and Opera show the same page.</em>
 </p>
 
 > **Opera note:** Opera does not support replacing the default New Tab. As a workaround, set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page or set of pages** → add `chrome-extension://<your-extension-id>/index.html` (find the 32-character ID in `opera://extensions`).
@@ -142,19 +141,25 @@ Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Down
 <details>
 <summary>Click to see all 33 languages</summary>
 
-| Language | Code | Language | Code | Language | Code |
-| --- | --- | --- | --- | --- | --- |
-| <img src="https://flagcdn.com/sa.svg" width="20"> Arabic — العربية | ar_SA | <img src="https://flagcdn.com/am.svg" width="20"> Armenian — Հայերեն | hy | <img src="https://flagcdn.com/az.svg" width="20"> Azerbaijani — Azərbaycanca | az |
-| <img src="https://flagcdn.com/bd.svg" width="20"> Bangla — বাংলা | bn | <img src="https://flagcdn.com/cn.svg" width="20"> Chinese (Simplified) — 简体中文 | zh | <img src="https://flagcdn.com/tw.svg" width="20"> Chinese (Traditional) — 繁體中文 | zh_TW |
-| <img src="https://flagcdn.com/cz.svg" width="20"> Czech — Čeština | cs | <img src="https://flagcdn.com/us.svg" width="20"> English | en | <img src="https://flagcdn.com/fr.svg" width="20"> French — Français | fr |
-| <img src="https://flagcdn.com/de.svg" width="20"> German — Deutsch | de | <img src="https://flagcdn.com/gr.svg" width="20"> Greek — Ελληνικά | el | <img src="https://flagcdn.com/in.svg" width="20"> Hindi — हिंदी | hi |
-| <img src="https://flagcdn.com/hu.svg" width="20"> Hungarian — Magyar | hu | <img src="https://flagcdn.com/id.svg" width="20"> Indonesian — Bahasa Indonesia | idn | <img src="https://flagcdn.com/it.svg" width="20"> Italian — Italiano | it |
-| <img src="https://flagcdn.com/jp.svg" width="20"> Japanese — 日本語 | ja | <img src="https://flagcdn.com/kr.svg" width="20"> Korean — 한국어 | ko | <img src="https://flagcdn.com/in.svg" width="20"> Marathi — मराठी | mr |
-| <img src="https://flagcdn.com/np.svg" width="20"> Nepali — नेपाली | ne | <img src="https://flagcdn.com/ir.svg" width="20"> Persian — فارسی | fa | <img src="https://flagcdn.com/pl.svg" width="20"> Polish — Polski | pl |
-| <img src="https://flagcdn.com/br.svg" width="20"> Portuguese — Português | pt | <img src="https://flagcdn.com/ru.svg" width="20"> Russian — Русский | ru | <img src="https://flagcdn.com/si.svg" width="20"> Slovenian — Slovenščina | sl |
-| <img src="https://flagcdn.com/es.svg" width="20"> Spanish — Español | es | <img src="https://flagcdn.com/se.svg" width="20"> Swedish — Svenska | sv | <img src="https://flagcdn.com/in.svg" width="20"> Tamil — தமிழ் | ta |
-| <img src="https://flagcdn.com/th.svg" width="20"> Thai — ภาษาไทย | th | <img src="https://flagcdn.com/tr.svg" width="20"> Turkish — Türkçe | tr | <img src="https://flagcdn.com/ua.svg" width="20"> Ukrainian — Українська | uk |
-| <img src="https://flagcdn.com/pk.svg" width="20"> Urdu — اردو | ur | <img src="https://flagcdn.com/uz.svg" width="20"> Uzbek — O'zbek | uz | <img src="https://flagcdn.com/vn.svg" width="20"> Vietnamese — Tiếng Việt | vi |
+| Language | Code | Language | Code |
+| --- | --- | --- | --- |
+| <img src="https://flagcdn.com/sa.svg" width="20"> Arabic — العربية | ar_SA | <img src="https://flagcdn.com/am.svg" width="20"> Armenian — Հայերեն | hy |
+| <img src="https://flagcdn.com/az.svg" width="20"> Azerbaijani — Azərbaycanca | az | <img src="https://flagcdn.com/bd.svg" width="20"> Bangla — বাংলা | bn |
+| <img src="https://flagcdn.com/cn.svg" width="20"> Chinese (Simplified) — 简体中文 | zh | <img src="https://flagcdn.com/tw.svg" width="20"> Chinese (Traditional) — 繁體中文 | zh_TW |
+| <img src="https://flagcdn.com/cz.svg" width="20"> Czech — Čeština | cs | <img src="https://flagcdn.com/us.svg" width="20"> English | en |
+| <img src="https://flagcdn.com/fr.svg" width="20"> French — Français | fr | <img src="https://flagcdn.com/de.svg" width="20"> German — Deutsch | de |
+| <img src="https://flagcdn.com/gr.svg" width="20"> Greek — Ελληνικά | el | <img src="https://flagcdn.com/in.svg" width="20"> Hindi — हिंदी | hi |
+| <img src="https://flagcdn.com/hu.svg" width="20"> Hungarian — Magyar | hu | <img src="https://flagcdn.com/id.svg" width="20"> Indonesian — Bahasa Indonesia | idn |
+| <img src="https://flagcdn.com/it.svg" width="20"> Italian — Italiano | it | <img src="https://flagcdn.com/jp.svg" width="20"> Japanese — 日本語 | ja |
+| <img src="https://flagcdn.com/kr.svg" width="20"> Korean — 한국어 | ko | <img src="https://flagcdn.com/in.svg" width="20"> Marathi — मराठी | mr |
+| <img src="https://flagcdn.com/np.svg" width="20"> Nepali — नेपाली | ne | <img src="https://flagcdn.com/ir.svg" width="20"> Persian — فارسی | fa |
+| <img src="https://flagcdn.com/pl.svg" width="20"> Polish — Polski | pl | <img src="https://flagcdn.com/br.svg" width="20"> Portuguese — Português | pt |
+| <img src="https://flagcdn.com/ru.svg" width="20"> Russian — Русский | ru | <img src="https://flagcdn.com/si.svg" width="20"> Slovenian — Slovenščina | sl |
+| <img src="https://flagcdn.com/es.svg" width="20"> Spanish — Español | es | <img src="https://flagcdn.com/se.svg" width="20"> Swedish — Svenska | sv |
+| <img src="https://flagcdn.com/in.svg" width="20"> Tamil — தமிழ் | ta | <img src="https://flagcdn.com/th.svg" width="20"> Thai — ภาษาไทย | th |
+| <img src="https://flagcdn.com/tr.svg" width="20"> Turkish — Türkçe | tr | <img src="https://flagcdn.com/ua.svg" width="20"> Ukrainian — Українська | uk |
+| <img src="https://flagcdn.com/pk.svg" width="20"> Urdu — اردو | ur | <img src="https://flagcdn.com/uz.svg" width="20"> Uzbek — O'zbek | uz |
+| <img src="https://flagcdn.com/vn.svg" width="20"> Vietnamese — Tiếng Việt | vi |  |  |
 
 Translations come from the original MYNT project — see the translator credits in the [MYNT README](https://github.com/prem-k-r/MaterialYouNewTab#currently-supported-languages-33). New translations are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
