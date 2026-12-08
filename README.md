@@ -1,221 +1,276 @@
 <p align="center">
-  <img src="assets/poster.png" alt="Shuru — A new beginning, every tab" width="800">
+  <img src="assets/poster.png" alt="Shuru 3.0 — A new beginning, every tab" width="860">
 </p>
 
 <p align="center">
-  <strong>শুরু — "a new beginning."</strong><br>
-  A calm emerald-and-coral new tab page for Chrome, Edge, Brave and Firefox. Search, shortcuts, weather, to-do, focus timer, quick notes, Bangla date, a command palette and your own themes, all in one start page.
+  <img src="assets/logo.png" alt="Shuru Logo" width="56" align="absmiddle">&nbsp;&nbsp;
+  <strong>শুরু (Shuru) 3.0 — "a new beginning, every tab."</strong><br>
+  <em>A calm, emerald-and-coral start page for Chrome, Edge, Brave, Opera, Firefox & Zen.<br>
+  Focus Hub · Offline Soundscapes · Command Palette 2.0 · Habits Heatmap · Markdown Notes · Google Apps Launcher · Bangla, Hijri & Prayer Times.</em>
 </p>
 
 <p align="center">
-  <a href="https://nrbro.github.io/shuru-new-tab/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20it-5B4FE0?style=for-the-badge" alt="Live demo"></a>
-  <img src="https://img.shields.io/badge/version-3.0.0-blue?style=for-the-badge" alt="Version 3.0.0">
-  <img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" alt="License: GPL-3.0">
-  <a href="https://github.com/NrBro/shuru-new-tab/stargazers"><img src="https://img.shields.io/github/stars/NrBro/shuru-new-tab?style=for-the-badge" alt="GitHub stars"></a>
+  <a href="https://nrbro.github.io/shuru-new-tab/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Shuru%203.0-0F7A63?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/Version-3.0.0-F25C54?style=for-the-badge" alt="Version 3.0.0">
+  <img src="https://img.shields.io/badge/Manifest-V3-0B5A4B?style=for-the-badge" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/Privacy-100%25%20Local-128C70?style=for-the-badge" alt="100% Private">
+  <img src="https://img.shields.io/badge/License-GPLv3-2563EB?style=for-the-badge" alt="License: GPL-3.0">
+  <a href="https://github.com/NrBro/shuru-new-tab/stargazers"><img src="https://img.shields.io/github/stars/NrBro/shuru-new-tab?style=for-the-badge&color=F59E0B" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
-  <a href="#-shuru-pro--built-in">Features</a> •
+  <a href="#-showcase">Showcase</a> •
+  <a href="#-shuru-pro-30--whats-inside">Features</a> •
+  <a href="#%EF%B8%8F-command-palette-20--shortcuts">Ctrl + K</a> •
   <a href="#-install">Install</a> •
   <a href="#-supported-languages-33">Languages</a> •
-  <a href="#-contributing">Contributing</a> •
-  <a href="#-issues-and-support">Issues</a> •
   <a href="#-privacy">Privacy</a> •
-  <a href="#-license">License</a>
+  <a href="#-contributing">Contributing</a>
 </p>
 
 <p align="center">
-  <em>If you like Shuru, please ⭐ <a href="https://github.com/NrBro/shuru-new-tab/stargazers">star this repo</a> — it helps a lot.</em>
+  <sub>If Shuru makes your daily tabs calmer, please ⭐ <a href="https://github.com/NrBro/shuru-new-tab/stargazers">star this repository</a> — it helps others discover the project!</sub>
 </p>
 
 ---
 
-## Why Shuru?
+## ✨ Why Shuru?
 
-Most new-tab pages are either plain or noisy. Shuru is neither — it is **calm on the surface and powerful underneath**. The home page shows only what you need: the time, the weather, a search bar and your shortcuts. Everything else — the focus timer, notes, commands — waits quietly behind one click or one keypress.
+Most new-tab pages force a compromise: either empty and dull, or cluttered with ads, trackers, and noise. **Shuru 3.0** is engineered to be **calm on the surface and studio-grade underneath**.
 
-It is also made with Bangladeshi users in mind: the **Bengali calendar date (বঙ্গাব্দ)** sits right under the English date, and the whole page speaks **বাংলা** among 33 languages.
+Open a new tab and you see only what centers your day — a monumental clock, a smart time-of-day greeting, a 4-card live Focus Hub, an AI-ready search bar, and your favorite sites. Everything deeper — **offline Web Audio focus soundscapes**, **a 28-day habit heatmap**, **Markdown notes**, **full-color Google Apps**, and **a Raycast-grade `Ctrl + K` command palette** — sits quietly one click or keypress away.
 
-## ✨ Shuru Pro 3.0 — built in
+Built with love for global users and proudly crafted with Bangladeshi users in mind: the **Bengali calendar (বঙ্গাব্দ)**, optional **Hijri date**, and **100% offline astronomical prayer times** sit right inside your start page, with complete **বাংলা** localization across 33 languages.
 
-| Feature | What it does |
+---
+
+## 📸 Showcase
+
+### Focus Hub — Light (Sunrise 2.0) & Dark Mode with Google Apps Launcher
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-sunrise.png" alt="Shuru 3.0 Focus Hub — Light Mode Sunrise 2.0" width="100%">
+      <br><sub><strong>Light Mode · Focus Hub (Sunrise 2.0)</strong><br>Hero clock with coral pulse, smart greeting, 4 color-accented Bento cards, Spotlight search + <code>Ctrl K</code>, AI Direct Ask bar & inline squircle shortcuts.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-dark-apps.png" alt="Shuru 3.0 Dark Mode with Full-Color Google Apps Launcher" width="100%">
+      <br><sub><strong>Dark Mode · Full-Color Google Apps Launcher</strong><br>True-color Google brand SVGs, customizable <em>Your favorites</em> card, live timer progress bar, active Monsoon equalizer & streak badge.</sub>
+    </td>
+  </tr>
+</table>
+
+### Built-in Productivity Suite — Zero Bloat, 100% Offline
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-palette.png" alt="Shuru 3.0 Command Palette 2.0 instant math calculator" width="100%">
+      <br><sub><strong>Command Palette 2.0 (<code>Ctrl + K</code>)</strong><br>Instant safe calculator (<code>=15% of 8400</code>), live <code>#hex</code> color theme picker, <code>!yt</code>/<code>!gh</code>/<code>!gpt</code> bangs, and inline <code>todo</code> / <code>focus</code> / <code>timer</code> commands.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-focus.png" alt="Shuru 3.0 Habits & 28-Day Focus Heatmap" width="100%">
+      <br><sub><strong>Daily Habits & 28-Day Activity Heatmap</strong><br>Custom emoji rituals, live streak flame counter, mini Bento progress ring, and a GitHub-style 28-day intensity grid.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-bangla.png" alt="Shuru 3.0 Bangla UI with Hijri Date and Offline Prayer Times" width="100%">
+      <br><sub><strong>বাংলা UI · বঙ্গাব্দ · হিজরি · নামাজের সময়সূচি</strong><br>Native Bangla numerals, Bengali & Hijri calendars, and 100% offline astronomical prayer schedule with live next-prayer countdown.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-looks.png" alt="Shuru Control Center Settings with Layouts and Looks" width="100%">
+      <br><sub><strong>Shuru Control Center</strong><br>Floating glass settings panel with quick section chips, 3 Home Layouts, 7 Looks, custom wallpapers, and 1-click JSON backup & restore.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Shuru Pro 3.0 — What's Inside
+
+| Module | What It Does |
 | --- | --- |
-| 🎧 **Focus Soundscapes** | 100% offline Web Audio API mixer (Rain, Warm Noise, Ocean Waves, Forest Wind, Café, 40Hz Binaural Focus) with 4 presets and Pomodoro auto-sync |
-| ⌨️ **Command Palette 2.0** | Press `Ctrl + K` (`Cmd + K`) for instant math (`=15% of 8400`), live `#hex` theme picker, `!yt`/`!gh`/`!w`/`!gpt` bangs, `todo`/`focus`/`timer`/`note` quick actions, and unified search |
-| 🔥 **Habits & 28-Day Heatmap** | Track daily habits with emoji badges, live streak counter, and a GitHub-style 28-day focus & habit intensity grid |
-| ⏱ **Focus Timer 2.0** | Pomodoro with Focus, Short & Long Break modes, quick duration presets (`15/25/45/60m`), active daily-goal link, harmonic chime, and soundscape sync |
-| 📝 **Markdown Notes Workspace** | Multi-tab notes with safe Markdown preview, interactive `- [ ]` checklists, word/character count, `.md` export, and cross-tab sync |
-| 🕌 **Bangla, Hijri & Prayer Times** | বঙ্গাব্দ date, optional Hijri date, and 100% offline astronomical prayer schedule with live next-prayer countdown |
-| 🧘 **Zen Mode + Box Breathing** | Press `Alt + Z` for a calm clock-only view with optional 4-4-4-4 guided breathing halo and ambient soundscape control |
-| 🎨 **7 Looks & 3 Home Layouts** | Sunrise, Aurora, Minimal, Bento, Paper, Prism Glass & Obsidian Ink — across Focus Hub (default), Classic and Studio layouts |
-| 🔍 **AI Direct Ask & Inline Shortcuts** | One-click search/ask pills (`Google · ChatGPT · Gemini · Perplexity · YouTube · GitHub`) and glass squircle shortcut tiles with inline `+ Add` modal |
-| 🟦 **Google Bar & Full-Color Launcher** | Top-right `Gmail`, `Images`, 9-dot full-color Google Apps launcher with customizable **"Your favorites"** & profile avatar badge |
-| ⚡ **Quick Launch (`Alt+1..9`)** | Jump straight to your top 9 shortcuts from the keyboard |
+| 🏠 **Focus Hub Home** | Default centered studio dashboard with smart time-of-day greeting, live 4-card Bento status strip (Timer progress bar, Soundscape equalizer, Habits SVG ring, Notes), and crisp glass depth |
+| 🔍 **AI Direct Ask Bar** | Type once in the search bar and send directly to **Google**, **ChatGPT**, **Gemini**, **Perplexity**, **YouTube**, or **GitHub** in a single click |
+| 📌 **Inline Squircle Shortcuts** | Clean glass shortcut tiles right on the home screen with an inline **`+ Add`** modal, hover edit/remove, automatic favicons, and `Alt + 1..9` instant launch |
+| 🟦 **Google Bar & Full-Color Launcher** | Top-right `Gmail`, `Images`, 9-dot launcher with 27 offline full-color Google SVG icons, editable **"Your favorites"** card, and customizable profile avatar badge |
+| 🎧 **Offline Focus Soundscapes** | 100% offline **Web Audio API** procedural synthesizer (**Rain**, **Warm Brown Noise**, **Ocean Waves**, **Forest Wind**, **Café**, **40Hz Binaural Focus**) with 4 presets (*Monsoon*, *Deep Work*, *Night Study*, *Ocean*) and Pomodoro auto-sync |
+| ⌨️ **Command Palette 2.0** | Press `Ctrl + K` (`Cmd + K`) for instant CSP-safe math, live `#hex` theme preview & apply, `!yt`/`!gh`/`!w`/`!gpt`/`!r`/`!g` bangs, quick `todo`/`focus`/`timer`/`note` actions, and unified fuzzy search |
+| 🔥 **Habits & 28-Day Heatmap** | Track daily micro-habits with custom emojis, live streak flame counter, and a GitHub-style 28-day heatmap combining Pomodoros, habits, and daily goals |
+| ⏱ **Focus Timer 2.0** | Pomodoro with Focus, Short Break & Long Break modes, quick duration presets (`15/25/45/60m`), active daily-goal pill, harmonic chime, tab-title countdown, and soundscape sync |
+| 📝 **Markdown Notes Workspace** | Multi-tab notes with Write / Preview toggle, safe Markdown rendering, **interactive `- [ ]` checklists**, word & character count, `.md` export, and live cross-tab sync |
+| 🕌 **Bangla, Hijri & Prayer Times** | Revised Bangladesh calendar (**বঙ্গাব্দ** & season), optional **Hijri date**, and **100% offline astronomical prayer times** (8 Bangladesh divisions + global cities, Hanafi & Standard Asr) |
+| 🧘 **Zen Mode + Box Breathing** | Press `Alt + Z` for a distraction-free clock view with an optional **4-4-4-4 guided breathing halo** (`Inhale · Hold · Exhale · Hold`) and ambient audio toggle |
+| 🎨 **7 Looks & 3 Home Layouts** | **Sunrise**, **Aurora**, **Minimal**, **Bento**, **Paper**, **Prism Glass**, and **Obsidian Ink** — across **Focus Hub**, **Classic**, and **Studio** layouts, plus subtle cursor Ambient Spotlight |
 
-## Everyday features
+### Everyday Essentials (Built-in)
+- 🕐 **Analog & Digital Clocks** — custom tick-dial analog clock with coral second hand, rounded digital card, or monumental Studio/Hub hero clock
+- 🌤 **Live Weather** — temperature (°C / °F), conditions, humidity bar, feels-like / min-max, GPS or custom city (WeatherAPI — works out of the box or with your own free key via `docs/Get_WeatherAPI_Key.html`)
+- ⭐ **Bookmarks & Reading List Sidebar** — optional slide-over drawer with grid/list view, search, sorting, and recent items
+- ✅ **Daily To-Do List** — quick tasks with pinning and automatic daily refresh
+- 🤖 **AI Tools Drawer** — ChatGPT, Gemini, Claude, DeepSeek, Perplexity, Grok, Copilot, Meta AI + add your own custom AI tools
+- 🖼️ **Custom Wallpapers & Transparency** — upload your own images, enable daily random wallpapers, and tune frosted glass opacity
+- 💾 **Full Backup & Restore** — export/import all settings, notes, habits, shortcuts, and wallpapers in one JSON file
 
-- 🕐 **Clock & date** — analog clock, digital time, greeting
-- 👋 **Personalized greeting** — add your name or a custom message, so you're greeted each time you open a new tab
-- 🌤 **Weather** — live temperature, conditions, humidity, feels-like, and high/low. Supports °C and °F, with location customization (WeatherAPI — works out of the box; add your own free key in Settings, see `docs/Get_WeatherAPI_Key.html`)
-- 🔍 **Search** — with your default engine or Google, DuckDuckGo, Bing, Brave and more, with suggestions and integrated voice typing
-- 🔗 **Shortcuts** — your favourite sites in one row (YouTube, Email, WhatsApp and more), with favicons and an add/edit menu
-- ⭐ **Bookmarks sidebar** — view, delete, and organize bookmarks in either list or grid layout
-- ✅ **To-do list** — manage daily tasks, pin important ones, and enjoy automatic cleanup at the start of each day (pinned tasks reset to pending)
-- 🤖 **AI tools** — ChatGPT, Gemini, Claude, DeepSeek, Copilot and more, plus your own custom tools
-- 🎨 **Custom colours and wallpaper** — upload your own wallpapers or enable daily random images from [Lorem Picsum](https://picsum.photos)
-- 🌍 **33 languages** — including বাংলা, हिन्दी, العربية and more (full list below)
-- 💾 **Backup & reset** — save or restore your setup anytime, or reset everything to default with one click
+---
 
-**Browser compatibility:** all Chromium-based browsers — **Chrome**, **Edge**, **Brave** and **Opera** — as well as Firefox-based browsers like **Firefox** and **Zen**.
+## ⌨️ Command Palette 2.0 & Shortcuts
 
-## 🎨 Design
+### Keyboard Shortcuts
 
-- Round clock dial with hour and minute ticks and a coral second hand
-- Square green weather tile, rounded digital clock
-- Emerald and coral colours, light and dark mode
-- Settings "Control Center": a floating panel with section chips, labelled cards and compact switches
-- Plus Jakarta Sans and Hind Siliguri fonts, so Bangla text looks right
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="assets/screenshot-sunrise.png" alt="Shuru New Tab — Sunrise look" width="800">
-</p>
-
-| Shuru Pro — 5 looks, Bangla date, dock | Focus timer + daily focus |
-| --- | --- |
-| <img src="assets/screenshot-looks.png" alt="Shuru Pro settings — looks, Bangla date, daily focus" width="400"> | <img src="assets/screenshot-focus.png" alt="Focus timer with today's focus" width="400"> |
-
-## ⌨️ Keyboard shortcuts
-
-| Keys | Action | Keys | Action |
+| Shortcut | Action | Shortcut | Action |
 | --- | --- | --- | --- |
-| `Ctrl` / `Cmd` + `K` | Command palette | `Alt` + `B` | Bookmarks |
-| `Alt` + `A` | AI tools | `Alt` + `T` | To-do list |
-| `Alt` + `O` | Settings | `Alt` + `Z` | Zen mode |
+| `Ctrl` / `Cmd` + `K` | Open Command Palette 2.0 | `Alt` + `1` … `9` | Launch Shortcut #1 – #9 |
+| `Alt` + `Z` | Toggle Zen Mode | `Alt` + `O` | Open Control Center Settings |
+| `Alt` + `B` | Toggle Bookmarks Sidebar | `Alt` + `T` | Toggle To-Do List |
+| `Alt` + `A` | Toggle AI Tools Drawer | `Esc` | Close active panel / palette / Zen |
 
-## 🚀 Install
+### Power Tricks Inside `Ctrl + K`
 
-**Try it first:** https://nrbro.github.io/shuru-new-tab/ (the demo shows the page in your browser; extension features such as bookmarks need the installed extension).
+| Type in `Ctrl + K` | Instant Result |
+| --- | --- |
+| `=15% of 8400` or `(45+15)*3` | Live instant math calculation — press `Enter` to copy |
+| `#f25c54` or `#0f7a63` | Live color swatch + RGB preview — press `Enter` to apply as accent color |
+| `!yt lofi` · `!gh react` · `!gpt ...` · `!w ...` | Jump straight into YouTube, GitHub, ChatGPT, Wikipedia, Reddit, or Google search |
+| `todo Buy coffee` | Instantly adds a task to your To-Do list |
+| `focus Ship v3.0` | Sets Today's Main Focus goal |
+| `timer 45` | Starts a 45-minute Focus Timer immediately |
+| `note Great idea` | Appends a bullet point to your active Workspace Note |
 
-### Download
+---
 
-**Stable release (recommended)** — [**shuru-new-tab-2.0.0.zip**](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) (455 KB) from [v2.0.0](https://github.com/NrBro/shuru-new-tab/releases/tag/v2.0.0). Unzip it and load it unpacked (steps below).
+## 📦 Install
 
-**Development version** — clone the repository:
+**Live Preview:** [nrbro.github.io/shuru-new-tab](https://nrbro.github.io/shuru-new-tab/) *(browser-only preview — extension APIs like bookmarks and custom commands require installing the extension)*.
 
-```bash
-git clone https://github.com/NrBro/shuru-new-tab.git
-```
+### Chromium Browsers — Chrome, Edge, Brave, Opera
 
-Or download it as a ZIP file: [![Download ZIP](https://img.shields.io/badge/Download-ZIP-blue.svg)](https://github.com/NrBro/shuru-new-tab/archive/refs/heads/main.zip)
-
-**From the store:** Chrome Web Store, Edge Add-ons and Firefox Add-ons — links coming soon.
-
-### Chromium-based browsers — Chrome, Edge, Brave, Opera
-
-1. Download the [stable release zip](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) above and unzip it (or clone the repository).
-2. Open the extensions page in your browser:
-
-   <img src="assets/icons/chrome.svg" width="20"> **Chrome:** `chrome://extensions` · <img src="assets/icons/edge.svg" width="20"> **Edge:** `edge://extensions` · <img src="assets/icons/brave.svg" width="20"> **Brave:** `brave://extensions` · <img src="assets/icons/opera.svg" width="20"> **Opera:** `opera://extensions`
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the unzipped folder.
-5. Open a new tab — Shuru is your start page.
+1. Clone this repository or download the ZIP:
+   ```bash
+   git clone https://github.com/NrBro/shuru-new-tab.git
+   ```
+   [![Download ZIP](https://img.shields.io/badge/Download-Latest%20ZIP-0F7A63?style=for-the-badge)](https://github.com/NrBro/shuru-new-tab/archive/refs/heads/main.zip)
+2. Open your browser's Extensions page:
+   - <img src="assets/icons/chrome.svg" width="18" align="absmiddle"> **Chrome:** `chrome://extensions`
+   - <img src="assets/icons/edge.svg" width="18" align="absmiddle"> **Edge:** `edge://extensions`
+   - <img src="assets/icons/brave.svg" width="18" align="absmiddle"> **Brave:** `brave://extensions`
+   - <img src="assets/icons/opera.svg" width="18" align="absmiddle"> **Opera:** `opera://extensions`
+3. Enable **Developer mode** (top right).
+4. Click **Load unpacked** and select the `shuru-new-tab` folder.
+5. Open a new tab — welcome to **Shuru 3.0**!
 
 <p align="center">
-  <img src="assets/install-chrome.png" alt="Shuru New Tab 2.0.0 installed and enabled in Chrome" width="800">
-  <br><em>Shuru New Tab 2.0.0 installed and enabled, with Developer mode on. Edge, Brave and Opera show the same page.</em>
+  <img src="assets/install-chrome.png" alt="Shuru New Tab installed in Chrome Extensions" width="760">
+  <br><sub><em>Loading Shuru unpacked in Chrome (Edge, Brave, and Opera follow the same steps).</em></sub>
 </p>
+
+> [!TIP]
+> **Building a clean Chrome Web Store package:** Run `.\build-store-zip.ps1` on Windows PowerShell to automatically generate a lean, submission-ready `shuru-new-tab-3.0.0-store.zip` without dev or marketing files.
 
 > [!NOTE]
-> **Opera** does not support replacing the default New Tab. As a workaround, set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page or set of pages** → add `chrome-extension://<your-extension-id>/index.html` (find the 32-character ID in `opera://extensions`). To open Shuru in a new tab, bookmark that page and open the bookmark, or duplicate an open Shuru tab.
+> **Opera users:** Opera does not allow overriding the default New Tab page. Set Shuru as your startup page instead: Settings → **On startup** → **Open a specific page** → `chrome-extension://<extension-id>/index.html`.
 
-**Check it worked:** open a new tab — you should see the Shuru page. If you see the old new tab instead, go back to the extensions page and make sure Shuru's toggle is on.
+### Firefox & Zen Browser
 
-### Firefox
+<img src="assets/icons/firefox.svg" width="18" align="absmiddle"> **Firefox:**
+1. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**.
+2. Select `manifest.json` inside the `shuru-new-tab` folder.
+3. Set your homepage in Settings → **Home** → **Custom URLs...** to `moz-extension://<UUID>/index.html`.
+4. **Zen Browser:** In `about:config`, set `zen.urlbar.replace-newtab` to `false`.
 
-<img src="assets/icons/firefox.svg" width="20"> **Firefox** — install as a temporary add-on:
+---
 
-1. Download and unzip the [stable release zip](https://github.com/NrBro/shuru-new-tab/releases/download/v2.0.0/shuru-new-tab-2.0.0.zip) (or clone the repository).
-2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**.
-3. Choose `manifest.json` inside the folder. (Temporary add-ons are removed when Firefox restarts; the store listing is coming soon.)
-
-**Make it your new tab in Firefox:** hover the New Tab button to see the extension's UUID (or find it in `about:debugging`), then go to Settings → **Home** → **Custom URLs...** and paste `moz-extension://<UUID>/index.html`.
-
-**Zen Browser only:** open `about:config`, search for `zen.urlbar.replace-newtab` and set it to **false**, so Zen does not override the custom new tab page.
-
-## 🌐 Supported languages (33)
+## 🌐 Supported Languages (33)
 
 <details>
-<summary>Click to see all 33 languages</summary>
+<summary>Click to view all 33 supported languages</summary>
 
 | Language | Code | Language | Code |
 | --- | --- | --- | --- |
-| <img src="https://flagcdn.com/sa.svg" width="20"> Arabic — العربية | ar_SA | <img src="https://flagcdn.com/am.svg" width="20"> Armenian — Հայերեն | hy |
-| <img src="https://flagcdn.com/az.svg" width="20"> Azerbaijani — Azərbaycanca | az | <img src="https://flagcdn.com/bd.svg" width="20"> Bangla — বাংলা | bn |
-| <img src="https://flagcdn.com/cn.svg" width="20"> Chinese (Simplified) — 简体中文 | zh | <img src="https://flagcdn.com/tw.svg" width="20"> Chinese (Traditional) — 繁體中文 | zh_TW |
-| <img src="https://flagcdn.com/cz.svg" width="20"> Czech — Čeština | cs | <img src="https://flagcdn.com/us.svg" width="20"> English | en |
-| <img src="https://flagcdn.com/fr.svg" width="20"> French — Français | fr | <img src="https://flagcdn.com/de.svg" width="20"> German — Deutsch | de |
-| <img src="https://flagcdn.com/gr.svg" width="20"> Greek — Ελληνικά | el | <img src="https://flagcdn.com/in.svg" width="20"> Hindi — हिंदी | hi |
-| <img src="https://flagcdn.com/hu.svg" width="20"> Hungarian — Magyar | hu | <img src="https://flagcdn.com/id.svg" width="20"> Indonesian — Bahasa Indonesia | idn |
-| <img src="https://flagcdn.com/it.svg" width="20"> Italian — Italiano | it | <img src="https://flagcdn.com/jp.svg" width="20"> Japanese — 日本語 | ja |
-| <img src="https://flagcdn.com/kr.svg" width="20"> Korean — 한국어 | ko | <img src="https://flagcdn.com/in.svg" width="20"> Marathi — मराठी | mr |
-| <img src="https://flagcdn.com/np.svg" width="20"> Nepali — नेपाली | ne | <img src="https://flagcdn.com/ir.svg" width="20"> Persian — فارسی | fa |
-| <img src="https://flagcdn.com/pl.svg" width="20"> Polish — Polski | pl | <img src="https://flagcdn.com/br.svg" width="20"> Portuguese — Português | pt |
-| <img src="https://flagcdn.com/ru.svg" width="20"> Russian — Русский | ru | <img src="https://flagcdn.com/si.svg" width="20"> Slovenian — Slovenščina | sl |
-| <img src="https://flagcdn.com/es.svg" width="20"> Spanish — Español | es | <img src="https://flagcdn.com/se.svg" width="20"> Swedish — Svenska | sv |
-| <img src="https://flagcdn.com/in.svg" width="20"> Tamil — தமிழ் | ta | <img src="https://flagcdn.com/th.svg" width="20"> Thai — ภาษาไทย | th |
-| <img src="https://flagcdn.com/tr.svg" width="20"> Turkish — Türkçe | tr | <img src="https://flagcdn.com/ua.svg" width="20"> Ukrainian — Українська | uk |
-| <img src="https://flagcdn.com/pk.svg" width="20"> Urdu — اردو | ur | <img src="https://flagcdn.com/uz.svg" width="20"> Uzbek — O'zbek | uz |
-| <img src="https://flagcdn.com/vn.svg" width="20"> Vietnamese — Tiếng Việt | vi |  |  |
+| <img src="https://flagcdn.com/sa.svg" width="20"> Arabic — العربية | `ar_SA` | <img src="https://flagcdn.com/am.svg" width="20"> Armenian — Հայերեն | `hy` |
+| <img src="https://flagcdn.com/az.svg" width="20"> Azerbaijani — Azərbaycanca | `az` | <img src="https://flagcdn.com/bd.svg" width="20"> Bangla — বাংলা | `bn` |
+| <img src="https://flagcdn.com/cn.svg" width="20"> Chinese (Simplified) — 简体中文 | `zh` | <img src="https://flagcdn.com/tw.svg" width="20"> Chinese (Traditional) — 繁體中文 | `zh_TW` |
+| <img src="https://flagcdn.com/cz.svg" width="20"> Czech — Čeština | `cs` | <img src="https://flagcdn.com/us.svg" width="20"> English | `en` |
+| <img src="https://flagcdn.com/fr.svg" width="20"> French — Français | `fr` | <img src="https://flagcdn.com/de.svg" width="20"> German — Deutsch | `de` |
+| <img src="https://flagcdn.com/gr.svg" width="20"> Greek — Ελληνικά | `el` | <img src="https://flagcdn.com/in.svg" width="20"> Hindi — हिंदी | `hi` |
+| <img src="https://flagcdn.com/hu.svg" width="20"> Hungarian — Magyar | `hu` | <img src="https://flagcdn.com/id.svg" width="20"> Indonesian — Bahasa Indonesia | `idn` |
+| <img src="https://flagcdn.com/it.svg" width="20"> Italian — Italiano | `it` | <img src="https://flagcdn.com/jp.svg" width="20"> Japanese — 日本語 | `ja` |
+| <img src="https://flagcdn.com/kr.svg" width="20"> Korean — 한국어 | `ko` | <img src="https://flagcdn.com/in.svg" width="20"> Marathi — मराठी | `mr` |
+| <img src="https://flagcdn.com/np.svg" width="20"> Nepali — नेपाली | `ne` | <img src="https://flagcdn.com/ir.svg" width="20"> Persian — فارسی | `fa` |
+| <img src="https://flagcdn.com/pl.svg" width="20"> Polish — Polski | `pl` | <img src="https://flagcdn.com/br.svg" width="20"> Portuguese — Português | `pt` |
+| <img src="https://flagcdn.com/ru.svg" width="20"> Russian — Русский | `ru` | <img src="https://flagcdn.com/si.svg" width="20"> Slovenian — Slovenščina | `sl` |
+| <img src="https://flagcdn.com/es.svg" width="20"> Spanish — Español | `es` | <img src="https://flagcdn.com/se.svg" width="20"> Swedish — Svenska | `sv` |
+| <img src="https://flagcdn.com/in.svg" width="20"> Tamil — தமிழ் | `ta` | <img src="https://flagcdn.com/th.svg" width="20"> Thai — ภาษาไทย | `th` |
+| <img src="https://flagcdn.com/tr.svg" width="20"> Turkish — Türkçe | `tr` | <img src="https://flagcdn.com/ua.svg" width="20"> Ukrainian — Українська | `uk` |
+| <img src="https://flagcdn.com/pk.svg" width="20"> Urdu — اردو | `ur` | <img src="https://flagcdn.com/uz.svg" width="20"> Uzbek — O'zbek | `uz` |
+| <img src="https://flagcdn.com/vn.svg" width="20"> Vietnamese — Tiếng Việt | `vi` | | |
 
-Translations come from the original MYNT project — see the translator credits in the [MYNT README](https://github.com/prem-k-r/MaterialYouNewTab#currently-supported-languages-33). New translations are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+<sub>Core translations originate from the upstream MYNT community — see [CONTRIBUTING.md](CONTRIBUTING.md) to help add or refine translations.</sub>
 
 </details>
 
-## 🗂 Project layout
+---
 
-- `index.html`, `style.css`: page structure and base styles
-- `shuru.css`, `shuru-pro.css`: Shuru's own styles (colours, clock, weather tile, settings panel, looks, layouts)
-- `scripts/shuru-pro.js`: Shuru Pro features (timer, notes, daily focus, Bangla date, command palette, zen mode, layouts)
-- `scripts/`: the rest of the page logic
-- `locales/`: translations
+## 🗂 Project Architecture
 
-## 🤝 Contributing
+```text
+shuru-new-tab/
+├── manifest.json               # Manifest V3 extension manifest (zero broad host permissions)
+├── index.html                  # Main start page structure
+├── style.css                   # Base Material You New Tab layout & theme tokens
+├── shuru.css                   # Shuru Sunrise Glass visual foundation
+├── shuru-pro.css               # Shuru 3.0 looks, Focus Hub, Google Bar, Bento & panels
+├── privacy-policy.html         # MV3 CSP-compliant privacy disclosure
+├── build-store-zip.ps1         # 1-click Chrome Web Store submission ZIP packager
+├── favicon/                    # Shuru 3.0 emerald-and-coral squircle icons (16 / 48 / 128px)
+├── locales/                    # 33 UI language packs
+└── scripts/
+    ├── shuru-pro.js            # Core Shuru Pro 3.0 (Layouts, Looks, Timer, Habits, Notes, Ctrl+K, Zen)
+    ├── shuru-home.js           # Smart Greeting, Ctrl+K keycap, AI Direct Ask bar & Inline Shortcuts
+    ├── shuru-gsuite.js         # Top-right Google Bar & 27-app full-color offline SVG launcher
+    ├── shuru-audio.js          # 100% offline Web Audio API procedural soundscapes engine
+    ├── shuru-prayer.js         # 100% offline astronomical prayer times & Hijri calendar
+    ├── privacy-policy.js       # External dark-mode toggle for privacy-policy.html
+    └── ...                     # Clock, weather, bookmarks, to-do, voice search, backup & restore
+```
 
-Contributions are welcome! Fork the repository, create a branch (`git checkout -b feature/YourFeature`), commit your changes and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the details.
+---
 
-## ❓ Issues and Support
+## 🔒 Privacy First
 
-- If you find a bug or something does not work, please open an issue on [GitHub](https://github.com/NrBro/shuru-new-tab/issues).
-- For general questions, open an issue too — it helps other users with the same question.
+Shuru is engineered with strict Manifest V3 security and zero data collection:
 
-## 🔒 Privacy
+| Guarantee | Details |
+| --- | --- |
+| **Zero Ads & Zero Trackers** | No analytics, no telemetry, no hidden affiliate links, no premium paywalls |
+| **100% Local Storage** | Notes, habits, streaks, timer stats, shortcuts, and wallpapers stay strictly inside your browser |
+| **Offline-First Core** | Ambient soundscapes (Web Audio API), prayer times (solar astronomy), Bangla/Hijri calendars, calculator, and Google Apps SVGs require zero network calls |
+| **Opt-in Permissions Only** | Bookmarks, reading list, top sites, and search suggestions are optional and only active if you turn them on |
 
-Shuru prioritizes your privacy and is focused solely on giving you a better start page.
+Read the full transparent disclosure in [privacy-policy.html](privacy-policy.html).
 
-- **No commercialization** — absolutely no ads, paid features, or premium tiers
-- **No trackers** — no data collection, analytics, or background reporting of any kind
-- **No access to personal information** — all settings, cache, and preferences are stored locally in your browser
+---
 
-Optional features (weather, search suggestions, bookmarks, random wallpaper, quotes) contact the services listed in the [privacy policy](privacy-policy.html) only when you turn them on or use them.
+## 🤝 Contributing & Support
 
-## 🙏 Credits
+- Found a bug or have a feature idea? [Open an issue](https://github.com/NrBro/shuru-new-tab/issues).
+- Want to contribute? Fork the repo, create a feature branch (`git checkout -b feature/your-idea`), and open a Pull Request — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Shuru New Tab is a modified version of **Material You New Tab (MYNT)** by Prem (Copyright © 2024–2026 Prem, 2023–2025 XengShi) — https://github.com/prem-k-r/MaterialYouNewTab
+## 🙏 Credits & License
 
-Thank you to the original authors.
+Shuru New Tab is a heavily evolved fork of **Material You New Tab (MYNT)** by Prem & XengShi (Copyright © 2024–2026 Prem, 2023–2025 XengShi) — [github.com/prem-k-r/MaterialYouNewTab](https://github.com/prem-k-r/MaterialYouNewTab). Full modification credits are documented in [NOTICE](NOTICE).
 
-Modifications in this version: a new visual identity (clock dial, weather tile, emerald and coral colours, settings "Control Center"), the Shuru Pro feature set (looks, focus timer, quick notes, daily focus, Bangla date, zen mode, command palette, Studio layout), new icons, and rebranding. See [NOTICE](NOTICE) for the full list.
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
 
-## 📄 License
-
-Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE), the same as the original project. If you distribute this, keep the source available and keep the copyright notices in `LICENSE` and `NOTICE`.
+---
 
 ## 👤 Author
 
 <p>
-  <a href="https://github.com/NrBro"><img src="https://github.com/NrBro.png?size=80" alt="Kazi Rifat" width="80" height="80" align="left"></a>
+  <a href="https://github.com/NrBro"><img src="https://github.com/NrBro.png?size=88" alt="Kazi Rifat" width="84" height="84" align="left"></a>
   <strong>Kazi Rifat</strong> (<a href="https://github.com/NrBro">@NrBro</a>)<br>
-  <a href="https://btebresults.com">btebresults.com</a> · <a href="https://kazirifat.vercel.app">kazirifat.vercel.app</a>
+  Creator of Shuru New Tab & <a href="https://btebresults.com">btebresults.com</a><br>
+  <a href="https://kazirifat.vercel.app">Portfolio</a> · <a href="https://github.com/NrBro/shuru-new-tab">GitHub Repo</a> · <a href="https://nrbro.github.io/shuru-new-tab/">Live Demo</a>
 </p>
