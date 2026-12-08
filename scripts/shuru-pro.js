@@ -2144,7 +2144,7 @@
             const version = globalThis.chrome?.runtime?.getManifest?.().version || "3.0.0";
             h1.append(el("span", { class: "shuruMenuSub", text: `${s.menuSub} · v${num(version)}` }));
         }
-        top.prepend(el("span", { class: "shuruMenuLogo", "aria-hidden": "true" }));
+        top.prepend(el("img", { class: "shuruMenuLogo", src: "favicon/icon128.png", alt: "", "aria-hidden": "true" }));
         top.append(el("button", {
             class: "shuruMenuClose", type: "button", "aria-label": s.close, title: s.close,
             onclick: () => $("#menuCloseButton")?.click()

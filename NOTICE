@@ -1,5 +1,5 @@
 Shuru New Tab is a modified version of Material You New Tab (MYNT).
 Original work: Copyright (c) 2024-2026 Prem, 2023-2025 XengShi, https://github.com/prem-k-r/MaterialYouNewTab
 Modifications: Copyright (c) 2026 Shuru New Tab contributors
-Changes: added shuru.css style layer; added "Shuru Pro" (shuru-pro.css, scripts/shuru-pro.js: looks, focus timer, quick notes, daily focus, Bangla date, zen mode, command palette); new icons; renamed and rebranded; manifest/version updated; upstream changelog, community docs, verification tag and CI templates removed.
+Changes: added shuru.css style layer; added Shuru Pro 3.0 suite (shuru-pro.css, scripts/shuru-pro.js, scripts/shuru-home.js, scripts/shuru-gsuite.js, scripts/shuru-audio.js, scripts/shuru-prayer.js, scripts/privacy-policy.js: Focus Hub layout, 7 looks, offline Web Audio soundscapes, Pomodoro 2.0, habits & 28-day heatmap, multi-note Markdown workspace, Bangla/Hijri/offline prayer times, full-color Google Bar & Apps launcher, AI Direct Ask bar, inline shortcuts, Zen Box Breathing, Command Palette 2.0); new emerald-and-coral squircle icons; renamed and rebranded; manifest/version updated to 3.0.0; upstream changelog, community docs, verification tag and CI templates removed.
 Licensed under the GNU General Public License v3.0.
