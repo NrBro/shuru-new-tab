@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://nrbro.github.io/shuru-new-tab/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20it-5B4FE0?style=for-the-badge" alt="Live demo"></a>
-  <img src="https://img.shields.io/badge/version-2.0.0-blue?style=for-the-badge" alt="Version 2.0.0">
+  <img src="https://img.shields.io/badge/version-3.0.0-blue?style=for-the-badge" alt="Version 3.0.0">
   <img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge" alt="License: GPL-3.0">
   <a href="https://github.com/NrBro/shuru-new-tab/stargazers"><img src="https://img.shields.io/github/stars/NrBro/shuru-new-tab?style=for-the-badge" alt="GitHub stars"></a>
 </p>
@@ -36,18 +36,21 @@ Most new-tab pages are either plain or noisy. Shuru is neither — it is **calm 
 
 It is also made with Bangladeshi users in mind: the **Bengali calendar date (বঙ্গাব্দ)** sits right under the English date, and the whole page speaks **বাংলা** among 33 languages.
 
-## ✨ Shuru Pro — built in
+## ✨ Shuru Pro 3.0 — built in
 
 | Feature | What it does |
 | --- | --- |
-| ⏱ **Focus timer** | Pomodoro timer with focus and break modes, sound, tab-title countdown and a daily session count |
-| 📝 **Quick notes** | A notes panel that saves by itself and stays in sync across open tabs |
-| 🎯 **Daily focus** | Write one main goal for today under the date and tick it off |
-| 📅 **Bangla date** | Today's বঙ্গাব্দ date and season next to the normal date |
-| ⌨️ **Command palette** | Press `Ctrl + K` (`Cmd + K` on Mac) to run actions, switch looks, open a shortcut, open a URL or search the web |
-| 🧘 **Zen mode** | Press `Alt + Z` for a calm screen with only the clock and your goal. `Esc` to leave |
-| 🎨 **5 looks** | Sunrise, Aurora, Minimal, Bento and Paper |
-| 🖼 **2 home layouts** | Classic (clock on the left) and Studio (everything centered) |
+| 🎧 **Focus Soundscapes** | 100% offline Web Audio API mixer (Rain, Warm Noise, Ocean Waves, Forest Wind, Café, 40Hz Binaural Focus) with 4 presets and Pomodoro auto-sync |
+| ⌨️ **Command Palette 2.0** | Press `Ctrl + K` (`Cmd + K`) for instant math (`=15% of 8400`), live `#hex` theme picker, `!yt`/`!gh`/`!w`/`!gpt` bangs, `todo`/`focus`/`timer`/`note` quick actions, and unified search |
+| 🔥 **Habits & 28-Day Heatmap** | Track daily habits with emoji badges, live streak counter, and a GitHub-style 28-day focus & habit intensity grid |
+| ⏱ **Focus Timer 2.0** | Pomodoro with Focus, Short & Long Break modes, quick duration presets (`15/25/45/60m`), active daily-goal link, harmonic chime, and soundscape sync |
+| 📝 **Markdown Notes Workspace** | Multi-tab notes with safe Markdown preview, interactive `- [ ]` checklists, word/character count, `.md` export, and cross-tab sync |
+| 🕌 **Bangla, Hijri & Prayer Times** | বঙ্গাব্দ date, optional Hijri date, and 100% offline astronomical prayer schedule with live next-prayer countdown |
+| 🧘 **Zen Mode + Box Breathing** | Press `Alt + Z` for a calm clock-only view with optional 4-4-4-4 guided breathing halo and ambient soundscape control |
+| 🎨 **7 Looks & 3 Home Layouts** | Sunrise, Aurora, Minimal, Bento, Paper, Prism Glass & Obsidian Ink — across Focus Hub (default), Classic and Studio layouts |
+| 🔍 **AI Direct Ask & Inline Shortcuts** | One-click search/ask pills (`Google · ChatGPT · Gemini · Perplexity · YouTube · GitHub`) and glass squircle shortcut tiles with inline `+ Add` modal |
+| 🟦 **Google Bar & Full-Color Launcher** | Top-right `Gmail`, `Images`, 9-dot full-color Google Apps launcher with customizable **"Your favorites"** & profile avatar badge |
+| ⚡ **Quick Launch (`Alt+1..9`)** | Jump straight to your top 9 shortcuts from the keyboard |
 
 ## Everyday features
 

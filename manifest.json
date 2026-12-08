@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "Shuru New Tab",
-	"version": "2.0.0",
-	"description": "Shuru (শুরু) New Tab: a beautiful start page with focus timer, notes, daily goal, Bangla date, command palette and themes.",
+	"version": "3.0.0",
+	"description": "Calm start page with Focus Hub, Pomodoro, offline ambient sounds, habits heatmap, Markdown notes, Ctrl+K palette & Bangla date.",
 	"permissions": ["search"],
 	"optional_permissions": ["bookmarks", "favicon", "readingList", "topSites"],
 	"optional_host_permissions": [
@@ -61,6 +61,12 @@
 		},
 		"shuru-palette": {
 			"description": "Open command palette"
+		},
+		"shuru-soundscape": {
+			"description": "Open focus soundscapes"
+		},
+		"shuru-habits": {
+			"description": "Open habits and streak tracker"
 		}
 	},
 	"incognito": "split"

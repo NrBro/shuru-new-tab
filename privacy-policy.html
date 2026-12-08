@@ -136,10 +136,10 @@
 
     <div class="container" id="mainContainer">
         <h1>Privacy Policy for Shuru New Tab</h1>
-        <p><em>Last updated: December 5, 2026</em></p>
+        <p><em>Last updated: December 8, 2026</em></p>
 
         <h2>Introduction</h2>
-        <p>"Shuru New Tab" is an open-source browser extension that replaces your new tab page with a customizable home page (search, shortcuts, weather, to-do list, themes). It is a modified version of "Material You New Tab" (MYNT) by Prem and XengShi, licensed under GPL-3.0. Source code: https://github.com/NrBro/shuru-new-tab</p>
+        <p>"Shuru New Tab" is an open-source browser extension that replaces your new tab page with a calm, privacy-first personal start page (Focus Hub, search, shortcuts, Google Apps launcher, Pomodoro timer, offline focus soundscapes, habits tracker, Markdown notes, weather, Bangla/Hijri calendar, offline prayer times, and themes). It is a modified version of "Material You New Tab" (MYNT) by Prem and XengShi, licensed under GPL-3.0. Source code: https://github.com/NrBro/shuru-new-tab</p>
 
         <h2>Upstream Project</h2>
         <p>Shuru New Tab builds on the work of the MYNT community. Features and fixes from the upstream project are credited in the NOTICE file of the source repository.</p>
@@ -157,10 +157,20 @@
 
         <ul>
             <li><strong>Search:</strong> Enables integration with the browser’s default search engine.</li>
-            <li><strong>Bookmarks</strong> (optional): If granted, allows optional display of your bookmarks directly on
-                the new tab page.</li>
+            <li><strong>Bookmarks</strong> (optional): If granted, allows optional display and management of your bookmarks directly in the bookmarks sidebar.</li>
+            <li><strong>Reading List</strong> (optional): If granted, allows viewing your Chrome Reading List items inside the bookmarks sidebar.</li>
+            <li><strong>Top Sites</strong> (optional): If granted, allows displaying your frequently visited sites if you opt in.</li>
             <li><strong>Favicon</strong> (optional): Used to retrieve bookmark favicons from the browser cache. It only
                 returns icons the browser already has cached and does not expose browsing history or page content.</li>
+        </ul>
+
+        <h3>100% Offline Local Features</h3>
+        <p>The following Shuru 3.0 features run completely locally inside your browser and make <strong>zero network requests</strong>:</p>
+        <ul>
+            <li><strong>Focus Soundscapes:</strong> Synthesized in real time via the browser's built-in Web Audio API.</li>
+            <li><strong>Pomodoro Focus Timer, Habits & 28-Day Heatmap, Daily Focus & Markdown Notes:</strong> Saved solely in your browser's local storage.</li>
+            <li><strong>Bangla Calendar (বঙ্গাব্দ), Hijri Date & Prayer Times:</strong> Calculated offline using local calendar and astronomical solar geometry formulas.</li>
+            <li><strong>Google Apps Launcher Icons:</strong> Rendered locally as inline vector SVGs with no remote tracking.</li>
         </ul>
 
         <h3>Browser APIs</h3>
@@ -260,38 +270,7 @@
     </div>
 
 
-    <script>
-        // Dark mode toggle logic
-        const toggleBtn = document.getElementById('darkModeToggle');
-        const container = document.getElementById('mainContainer');
-        const iconPath = document.getElementById('iconPath');
-        let isDark = localStorage.getItem('mynt-dark-mode');
-
-        // SVG paths
-        const moonPath = "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z";
-        const sunPath = "M11 4V1h2v3zm0 19v-3h2v3zm9-10v-2h3v2zM1 13v-2h3v2zm17.7-6.3l-1.4-1.4l1.75-1.8l1.45 1.45zM4.95 20.5L3.5 19.05l1.8-1.75l1.4 1.4zm14.1 0l-1.75-1.8l1.4-1.4l1.8 1.75zM5.3 6.7L3.5 4.95L4.95 3.5L6.7 5.3zM12 18q-2.5 0-4.25-1.75T6 12t1.75-4.25T12 6t4.25 1.75T18 12t-1.75 4.25T12 18";
-
-        function setDarkMode(isDark) {
-            document.body.classList.toggle('dark-mode', isDark);
-            container.classList.toggle('dark-mode', isDark);
-            iconPath.setAttribute('d', isDark ? sunPath : moonPath);
-            localStorage.setItem('mynt-dark-mode', isDark);
-        }
-
-        // Determine initial state
-        if (isDark === null) {
-            isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        } else {
-            isDark = isDark === 'true';
-        }
-
-        setDarkMode(isDark);
-
-        toggleBtn.addEventListener('click', () => {
-            const newDarkState = !document.body.classList.contains('dark-mode');
-            setDarkMode(newDarkState);
-        });
-    </script>
+    <script defer src="scripts/privacy-policy.js"></script>
 </body>
 
 </html>

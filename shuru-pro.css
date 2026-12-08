@@ -281,7 +281,7 @@ body[data-bg="wallpaper"] #shuruBanglaDate {
 	box-shadow: var(--shuru-shadow, 0 10px 30px -14px #0004);
 	backdrop-filter: blur(16px) saturate(150%);
 	-webkit-backdrop-filter: blur(16px) saturate(150%);
-	animation: sp-pop 0.6s var(--sp-ease) 0.3s both;
+	animation: sp-pop 0.25s var(--sp-ease);
 }
 html.shuru-no-dock .shuruDock { display: none; }
 .shuruDockBtn {
@@ -550,31 +550,6 @@ html.shuru-zen .ttteexxtt { display: flex; flex-direction: column; align-items: 
 html.shuru-zen #menuButton { opacity: 0.25; transition: opacity 0.3s; }
 html.shuru-zen #menuButton:hover { opacity: 1; }
 
-#shuruZenExit {
-	position: fixed;
-	top: 18px;
-	left: 50%;
-	transform: translateX(-50%);
-	z-index: 60;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 14px;
-	font: inherit;
-	font-size: 0.8rem;
-	font-weight: 600;
-	color: var(--sp-muted);
-	background: color-mix(in srgb, var(--accentLightTint-blue) 70%, transparent);
-	border: 1px solid var(--sp-line);
-	border-radius: 999px;
-	cursor: pointer;
-	opacity: 0.55;
-	transition: opacity 0.25s;
-}
-#shuruZenExit svg { fill: currentColor; }
-#shuruZenExit:hover, #shuruZenExit:focus-visible { opacity: 1; color: var(--sp-text); }
-#shuruZenExit[hidden] { display: none; }
-
 /* =================================================================== */
 /* TOAST                                                               */
 /* =================================================================== */
@@ -603,7 +578,7 @@ html.shuru-zen #menuButton:hover { opacity: 1; }
 /* =================================================================== */
 .shuruLookGrid {
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
+	grid-template-columns: repeat(4, 1fr);
 	gap: 8px;
 	margin-top: 12px;
 	width: 100%;
@@ -716,22 +691,23 @@ html[lang="bn"] .shuruHeroGreet, .shuruHeroGreet:lang(bn) { letter-spacing: 0.04
 .shuruHeroTime {
 	display: flex;
 	align-items: baseline;
+	padding: 0.06em 0.1em;
 	font-size: clamp(5.5rem, 15vw, 10rem);
 	font-weight: 800;
-	line-height: 0.95;
-	letter-spacing: -0.06em;
+	line-height: 1.06;
+	letter-spacing: -0.04em;
 	font-variant-numeric: tabular-nums;
 	color: var(--textColorDark-blue);
-	background: linear-gradient(170deg, var(--textColorDark-blue) 30%, color-mix(in srgb, var(--darkerColor-blue) 85%, var(--textColorDark-blue)));
+	background: linear-gradient(175deg, var(--textColorDark-blue) 18%, var(--darkerColor-blue) 68%, var(--darkColor-blue) 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
-	filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--darkerColor-blue) 18%, transparent));
+	filter: drop-shadow(0 16px 24px color-mix(in srgb, var(--darkerColor-blue) 16%, transparent));
 }
 .shuruHeroColon {
 	margin: 0 0.06em;
-	color: var(--darkColor-blue);
-	-webkit-text-fill-color: var(--darkColor-blue);
+	color: var(--shuru-coral, var(--darkColor-blue));
+	-webkit-text-fill-color: var(--shuru-coral, var(--darkColor-blue));
 	animation: sp-blink 2s steps(1) infinite;
 }
 @keyframes sp-blink { 50% { opacity: 0.35; } }
@@ -746,12 +722,14 @@ html[lang="bn"] .shuruHeroGreet, .shuruHeroGreet:lang(bn) { letter-spacing: 0.04
 
 /* Text block under the clock */
 html[data-layout="studio"] .ttteexxtt {
-	top: 0 !important;
-	display: flex;
+	position: static !important;
+	inset: auto !important;
+	margin: 10px 0 0 !important;
+	display: flex !important;
 	flex-direction: column;
 	align-items: center;
-	margin-top: 10px;
-	width: 100%;
+	width: 100% !important;
+	height: auto !important;
 }
 html[data-layout="studio"] #userText {
 	max-width: 32rem;
@@ -867,13 +845,14 @@ html[data-layout="studio"] .searchEnginesContainer .search-engine {
 html[data-layout="studio"] .searchEnginesContainer .search-engine svg { width: 24px; height: 24px; }
 html[data-layout="studio"] .search-engine input[type="radio"] { width: 14px; height: 14px; }
 
-/* Sunrise look in Studio: dusk indigo sky above, saffron light below */
-html[data-layout="studio"][data-look="sunrise"] body:not([data-bg="wallpaper"]) {
+/* Sunrise look in Studio & Focus Hub: airy daylight canvas with luminous mint, indigo & warm coral-gold glow */
+html:is([data-layout="studio"], [data-layout="hub"])[data-look="sunrise"] body:not([data-bg="wallpaper"]) {
+	background-color: color-mix(in srgb, #f4faf8 76%, var(--bg-color-blue));
 	background-image:
-		radial-gradient(70vmax 40vmax at 50% -8%, color-mix(in srgb, #4f46e5 16%, transparent), transparent 70%),
-		radial-gradient(60vmax 45vmax at 50% 112%, color-mix(in srgb, #ff9a4d 52%, transparent), transparent 66%),
-		radial-gradient(40vmax 30vmax at 6% 70%, color-mix(in srgb, #ff7a8a 26%, transparent), transparent 70%),
-		radial-gradient(40vmax 30vmax at 96% 62%, color-mix(in srgb, #ffc56b 30%, transparent), transparent 70%);
+		radial-gradient(65vmax 42vmax at 50% -10%, color-mix(in srgb, #6366f1 14%, transparent), transparent 68%),
+		radial-gradient(58vmax 46vmax at 12% 106%, color-mix(in srgb, #6ee7b7 38%, transparent), transparent 65%),
+		radial-gradient(55vmax 44vmax at 88% 102%, color-mix(in srgb, #ff9a62 34%, transparent), transparent 66%),
+		radial-gradient(40vmax 34vmax at 92% 14%, color-mix(in srgb, var(--darkColor-blue) 18%, transparent), transparent 68%);
 }
 
 /* Zen keeps just the hero */
@@ -905,7 +884,7 @@ html #menuButton::before {
 html #menuButton:hover { transform: rotate(60deg); }
 
 /* Layout picker in settings */
-.shuruLayoutGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; width: 100%; }
+.shuruLayoutGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; width: 100%; }
 .shuruLayoutCard {
 	display: flex; flex-direction: column; align-items: center; gap: 6px;
 	padding: 8px 6px 8px;
@@ -1339,4 +1318,1445 @@ input:checked + .toggle:before { transform: translateX(18px) !important; }
 		inset-inline: 8px;
 		border-radius: 22px;
 	}
+}
+
+
+/* =================================================================== */
+/* SHURU 3.0 — NEXT LEVEL UPGRADES                                     */
+/* =================================================================== */
+
+/* ---- Ambient cursor spotlight ---- */
+html.shuru-spotlight body:not([data-bg="wallpaper"])::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	background: radial-gradient(
+		360px circle at var(--mx, 50vw) var(--my, 35vh),
+		color-mix(in srgb, var(--darkColor-blue) 9%, transparent),
+		transparent 70%
+	);
+	transition: opacity 0.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+	html.shuru-spotlight body::after { display: none; }
+}
+
+/* ---- New Looks: Prism Glass & Obsidian Ink ---- */
+html[data-look="glass"] body:not([data-bg="wallpaper"]) {
+	background-image:
+		radial-gradient(60vmax 45vmax at 12% 18%, color-mix(in srgb, #6366f1 24%, transparent), transparent 65%),
+		radial-gradient(55vmax 45vmax at 88% 14%, color-mix(in srgb, #14b8a6 28%, transparent), transparent 65%),
+		radial-gradient(60vmax 45vmax at 50% 96%, color-mix(in srgb, #f472b6 22%, transparent), transparent 65%);
+}
+html[data-look="glass"] .bgLightTint:is(.lrectangle, .searchbar, .resultBox, .hint, .search-engine),
+html[data-look="glass"] .todo-container,
+html[data-look="glass"] .shuruPanel,
+html[data-look="glass"] .shuruDock,
+html[data-look="glass"] .shuruHubCard {
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 52%, transparent) !important;
+	border: 1px solid rgba(255, 255, 255, 0.72) !important;
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.9) inset,
+		0 20px 44px -20px color-mix(in srgb, var(--darkerColor-blue) 45%, transparent) !important;
+	backdrop-filter: blur(26px) saturate(185%) !important;
+	-webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+}
+
+html[data-look="obsidian"] body:not([data-bg="wallpaper"]) {
+	background-color: color-mix(in srgb, #eef2f1 80%, var(--bg-color-blue));
+	background-image:
+		radial-gradient(50vmax 40vmax at 50% -10%, color-mix(in srgb, var(--textColorDark-blue) 12%, transparent), transparent 68%),
+		radial-gradient(40vmax 35vmax at 100% 100%, color-mix(in srgb, var(--shuru-coral) 16%, transparent), transparent 68%);
+}
+html[data-look="obsidian"] .bgLightTint:is(.lrectangle, .searchbar, .resultBox, .hint, .search-engine),
+html[data-look="obsidian"] .todo-container,
+html[data-look="obsidian"] .shuruHubCard {
+	border: 1.5px solid color-mix(in srgb, var(--textColorDark-blue) 22%, transparent) !important;
+	box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--textColorDark-blue) 50%, transparent) !important;
+}
+html[data-look="obsidian"] .searchbar.active {
+	outline-color: var(--shuru-coral);
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--shuru-coral) 18%, transparent) !important;
+}
+html[data-look="obsidian"] .shuruHeroTime {
+	letter-spacing: -0.07em;
+}
+
+.sw-glass {
+	background:
+		radial-gradient(circle at 20% 20%, #818cf8, transparent 58%),
+		radial-gradient(circle at 80% 30%, #2dd4bf, transparent 58%),
+		radial-gradient(circle at 50% 90%, #f472b6, transparent 60%),
+		#f8fafc;
+}
+.sw-obsidian {
+	background:
+		linear-gradient(135deg, #111827 0%, #1f2937 55%, #0f7a63 100%);
+	position: relative;
+}
+.sw-obsidian::after {
+	content: "";
+	position: absolute;
+	right: 6px;
+	top: 6px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--shuru-coral);
+}
+
+/* ---- 3rd Home Layout: Focus Hub (inherits Studio centered layout + Bento Hub strip) ---- */
+.shuruHubStrip { display: none; }
+html[data-layout="hub"] .centerDiv {
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	width: min(760px, 92vw) !important;
+	margin: 0 auto;
+	padding-top: clamp(26px, 9vh, 110px);
+}
+html[data-layout="hub"] body { align-items: flex-start; }
+html[data-layout="hub"] :is(.leftDiv, .rightDiv) {
+	transform: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+html[data-layout="hub"] .leftDiv {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+html[data-layout="hub"] :is(#analogClock, #digitalClock) { display: none !important; }
+html[data-layout="hub"] #shuruHero { display: flex; flex-direction: column; align-items: center; }
+html[data-layout="hub"] #shuruHero[hidden] { display: none; }
+html[data-layout="hub"] .shuruHeroTime { font-size: clamp(4.6rem, 12vw, 8.2rem); }
+html[data-layout="hub"] .ttteexxtt {
+	position: static !important;
+	inset: auto !important;
+	margin: 8px 0 0 !important;
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	width: 100% !important;
+	height: auto !important;
+}
+html[data-layout="hub"] #userText {
+	max-width: 32rem;
+	min-height: 0;
+	margin: 0 auto 6px;
+	padding: 2px 12px;
+	font-size: 1.25rem;
+	text-align: center;
+}
+html[data-layout="hub"] .shuruMeta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px 6px;
+	padding: 6px 10px;
+	border-radius: 24px;
+	max-width: 100%;
+	box-sizing: border-box;
+	background: color-mix(in srgb, var(--accentLightTint-blue) 74%, transparent);
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	box-shadow: var(--shuru-shadow, none);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+}
+html[data-layout="hub"] .shuruMeta > :is(#date, #shuruBanglaDate) {
+	margin: 0;
+	padding: 3px 8px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.45;
+	background: none !important;
+	color: var(--textColorDark-blue);
+	opacity: 1;
+}
+html[data-layout="hub"] .shuruMeta > #shuruBanglaDate { color: var(--sp-muted); font-weight: 500; font-size: 0.94rem; }
+html[data-layout="hub"] .shuruMeta > #shuruWeatherChip { display: inline-flex; padding: 3px 8px; }
+html[data-layout="hub"] .shuruMeta > #shuruWeatherChip[hidden] { display: none; }
+html[data-layout="hub"] .shuruMeta > #shuruPrayerChip {
+	margin-top: 0;
+	padding: 3px 10px;
+	background: color-mix(in srgb, var(--darkColor-blue) 10%, transparent);
+	border: 1px solid color-mix(in srgb, var(--darkColor-blue) 22%, transparent);
+}
+html[data-layout="hub"] #shuruFocus { margin: 14px auto 0; width: min(26rem, 100%); max-width: none; }
+html[data-layout="hub"] .shuruFocusInput { text-align: center; border-radius: 999px; }
+html[data-layout="hub"] .shuruFocusRow { border-radius: 20px; text-align: start; }
+html[data-layout="hub"] #hideWeather { display: none !important; }
+html[data-layout="hub"].shuru-weather-open #hideWeather:not(.weather-hidden) {
+	display: flex !important;
+	margin: 18px 0 0;
+	animation: sp-pop 0.35s var(--sp-ease);
+}
+html[data-layout="hub"] .searchbar { width: 100%; margin-top: 22px; height: 62px; }
+html[data-layout="hub"] .searchWithCont { justify-content: center; align-items: center; margin-top: 12px; overflow: visible; }
+html[data-layout="hub"] .searchWithCont .hint { height: 34px; min-width: 0; padding: 0 14px; font-size: 0.8rem; font-weight: 600; border-radius: 999px; white-space: nowrap; margin-inline-end: 0; }
+html[data-layout="hub"] .searchWithCont .hint br { display: none; }
+html[data-layout="hub"] .searchEnginesContainer { gap: 8px; padding-inline-start: 6px; justify-content: center; }
+html[data-layout="hub"] .searchEnginesContainer .search-engine { height: 34px; font-size: 0.84rem; font-weight: 600; }
+html[data-layout="hub"] .searchEnginesContainer .search-engine svg { width: 22px; height: 22px; }
+html[data-layout="hub"] .search-engine input[type="radio"] { width: 14px; height: 14px; margin-inline-end: 8px; }
+html[data-layout="hub"] .searchEnginesContainer .search-engine label { margin-inline: 6px 8px; }
+
+html[data-layout="hub"] .shuruHubStrip {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 10px;
+	width: 100%;
+	margin-top: 18px;
+	animation: sp-pop 0.5s var(--sp-ease) 0.1s both;
+}
+html.shuru-zen .shuruHubStrip { display: none !important; }
+
+.shuruHubCard {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: 20px;
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	background: color-mix(in srgb, var(--accentLightTint-blue) 80%, transparent);
+	box-shadow: var(--shuru-shadow, none);
+	backdrop-filter: blur(16px) saturate(150%);
+	-webkit-backdrop-filter: blur(16px) saturate(150%);
+	color: var(--sp-text);
+	text-align: start;
+	cursor: pointer;
+	transition: transform 0.25s var(--sp-ease), border-color 0.2s, box-shadow 0.25s;
+}
+.shuruHubCard svg { flex: none; fill: var(--darkColor-blue); }
+.shuruHubCard:hover {
+	transform: translateY(-3px);
+	border-color: color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+	box-shadow: var(--shuru-shadow-hover);
+}
+.shuruHubCard.active {
+	border-color: var(--darkColor-blue);
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, var(--accentLightTint-blue));
+}
+.shuruHubMeta { min-width: 0; display: flex; flex-direction: column; }
+.shuruHubVal {
+	font-size: 0.92rem;
+	font-weight: 700;
+	color: var(--sp-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.shuruHubSub {
+	font-size: 0.72rem;
+	color: var(--sp-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Hub thumbnail in Settings */
+.lt-hub i:nth-child(1) { left: 32%; right: 32%; top: 12%; height: 22%; border-radius: 5px; background: var(--textColorDark-blue); }
+.lt-hub i:nth-child(2) { left: 10%; width: 38%; top: 44%; height: 18%; border-radius: 6px; }
+.lt-hub i:nth-child(3) { right: 10%; width: 38%; top: 44%; height: 18%; border-radius: 6px; background: color-mix(in srgb, var(--shuru-coral) 65%, transparent); }
+.lt-hub i:nth-child(4) { left: 14%; right: 14%; top: 70%; height: 16%; border-radius: 99px; background: color-mix(in srgb, var(--darkColor-blue) 26%, transparent); }
+.lt-classic i:nth-child(4), .lt-studio i:nth-child(4) { display: none; }
+
+/* ---- Prayer Chip & Panel ---- */
+.shuruPrayerChip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 4px 12px;
+	font: inherit;
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: var(--darkColor-blue);
+	background: color-mix(in srgb, var(--accentLightTint-blue) 75%, transparent);
+	border: 1px solid var(--sp-line);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.2s, transform 0.2s;
+}
+.shuruPrayerChip[hidden] { display: none !important; }
+.shuruPrayerChip svg { fill: currentColor; flex: none; }
+.shuruPrayerChip:hover { background: color-mix(in srgb, var(--darkColor-blue) 12%, var(--accentLightTint-blue)); }
+html[data-layout="studio"] .shuruMeta > #shuruPrayerChip {
+	margin-top: 0;
+	background: none;
+	border: none;
+	padding: 4px 10px 4px 0;
+}
+html[data-layout="studio"] .shuruMeta > #shuruPrayerChip:not([hidden])::before {
+	content: "";
+	display: inline-block;
+	width: 4px;
+	height: 4px;
+	margin-inline-end: 10px;
+	vertical-align: middle;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--darkColor-blue) 55%, transparent);
+}
+
+.shuruPrayerList { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 12px; }
+.shuruPrayerRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 9px 13px;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+	border: 1px solid transparent;
+	font-size: 0.9rem;
+}
+.shuruPrayerRow.next {
+	border-color: var(--darkColor-blue);
+	background: color-mix(in srgb, var(--darkColor-blue) 13%, var(--accentLightTint-blue));
+	font-weight: 700;
+	color: var(--darkerColor-blue);
+}
+.shuruPrayerTime { font-variant-numeric: tabular-nums; font-weight: 600; }
+.shuruPrayerFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.shuruMiniSelect {
+	padding: 7px 10px;
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--sp-text);
+	background: var(--bg-color-blue);
+	border: 1px solid var(--sp-line);
+	border-radius: 12px;
+	outline: none;
+	cursor: pointer;
+}
+.shuruMiniSelect:focus { border-color: var(--darkColor-blue); }
+
+/* ---- Panel Shared Helpers ---- */
+.shuruPanelWide { width: 360px; }
+.shuruHeadStack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.shuruHeadSub { font-size: 0.72rem; font-weight: 600; color: var(--sp-muted); }
+.shuruHeadActions { display: flex; align-items: center; gap: 6px; }
+
+/* ---- Focus Timer 2.0 additions ---- */
+.shuruTimerGoal {
+	margin: 4px 0 6px;
+	padding: 6px 12px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-align: center;
+	color: var(--darkColor-blue);
+	background: color-mix(in srgb, var(--darkColor-blue) 9%, transparent);
+	border-radius: 999px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.shuruTimerGoal[hidden] { display: none; }
+.shuruPresetRow { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.shuruPresetPill {
+	padding: 4px 10px;
+	font: inherit;
+	font-size: 0.74rem;
+	font-weight: 700;
+	color: var(--sp-muted);
+	background: color-mix(in srgb, var(--bg-color-blue) 70%, transparent);
+	border: 1px solid var(--sp-line);
+	border-radius: 999px;
+	cursor: pointer;
+}
+.shuruPresetPill:hover { color: var(--darkColor-blue); border-color: var(--darkColor-blue); }
+#shuruTimerPanel[data-mode="long"] .shuruRingFg { stroke: #6366f1; }
+
+.shuruMiniSwitchRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 12px;
+	padding: 8px 12px;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--sp-text);
+	cursor: pointer;
+}
+.shuruMiniSwitch { transform: scale(0.84); transform-origin: right center; }
+
+/* ---- Dock Equalizer Animation & Streak Badge ---- */
+.shuruEqBars {
+	position: absolute;
+	bottom: 2px;
+	display: none;
+	align-items: flex-end;
+	gap: 2px;
+	height: 9px;
+}
+.shuruDockBtn.playing { color: var(--darkColor-blue); background: color-mix(in srgb, var(--darkColor-blue) 14%, transparent); }
+.shuruDockBtn.playing svg { transform: translateY(-2px) scale(0.86); }
+.shuruDockBtn.playing .shuruEqBars { display: flex; }
+.shuruEqBars i {
+	width: 2.5px;
+	border-radius: 2px;
+	background: var(--shuru-coral);
+	animation: sp-eq 0.75s ease-in-out infinite alternate;
+}
+.shuruEqBars i:nth-child(2) { animation-delay: 0.2s; }
+.shuruEqBars i:nth-child(3) { animation-delay: 0.42s; }
+@keyframes sp-eq {
+	from { height: 2px; }
+	to { height: 9px; }
+}
+.shuruDockBtn.has-streak:not([data-badge=""])::after {
+	content: attr(data-badge);
+	position: absolute;
+	top: -3px;
+	inset-inline-end: -5px;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 999px;
+	font-size: 9.5px;
+	font-weight: 800;
+	line-height: 17px;
+	text-align: center;
+	color: #fff;
+	background: var(--darkColor-blue);
+	box-shadow: 0 0 0 2px var(--accentLightTint-blue);
+}
+
+/* ---- Soundscapes Panel ---- */
+.shuruSoundTop {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+.shuruSoundMasterBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 88px !important;
+}
+.shuruSoundMasterBtn svg { fill: currentColor; }
+.shuruMasterWrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.shuruPresetGrid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.shuruSoundChannels { display: flex; flex-direction: column; gap: 9px; }
+.shuruSoundRow { display: flex; flex-direction: column; gap: 3px; }
+.shuruSoundLabelRow { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; }
+.shuruSoundVal { color: var(--sp-muted); font-variant-numeric: tabular-nums; }
+.shuruSoundRange {
+	width: 100%;
+	height: 5px;
+	appearance: none;
+	-webkit-appearance: none;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--darkColor-blue) 18%, transparent);
+	outline: none;
+	cursor: pointer;
+}
+.shuruSoundRange::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--darkColor-blue);
+	border: 2px solid var(--accentLightTint-blue);
+	box-shadow: 0 2px 6px #0003;
+	transition: transform 0.15s;
+}
+.shuruSoundRange::-webkit-slider-thumb:hover { transform: scale(1.18); }
+
+/* ---- Habits & 28-Day Heatmap Panel ---- */
+.shuruHabitBadges { display: flex; gap: 8px; font-size: 0.74rem; font-weight: 700; color: var(--darkColor-blue); }
+.shuruHabitsCount { color: var(--sp-muted); font-weight: 600; }
+.shuruHabitsList { display: flex; flex-direction: column; gap: 7px; max-height: 185px; overflow-y: auto; margin-bottom: 10px; scrollbar-width: thin; }
+.shuruHabitRow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--bg-color-blue) 60%, transparent);
+	border: 1px solid var(--sp-line);
+	transition: background 0.2s, border-color 0.2s;
+}
+.shuruHabitRow.done {
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, var(--accentLightTint-blue));
+	border-color: color-mix(in srgb, var(--darkColor-blue) 35%, transparent);
+}
+.shuruHabitCheck {
+	width: 30px;
+	height: 30px;
+	flex: none;
+	display: grid;
+	place-items: center;
+	font-size: 1rem;
+	border-radius: 10px;
+	border: 1.5px solid var(--sp-line);
+	background: var(--accentLightTint-blue);
+	cursor: pointer;
+	transition: transform 0.2s var(--sp-ease), background 0.2s;
+}
+.shuruHabitRow.done .shuruHabitCheck {
+	background: var(--darkColor-blue);
+	border-color: var(--darkColor-blue);
+	transform: scale(1.04);
+}
+.shuruHabitTitle { flex: 1; min-width: 0; font-size: 0.88rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shuruHabitRow.done .shuruHabitTitle { text-decoration: line-through; opacity: 0.65; }
+.shuruHabitDel {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--sp-muted);
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.2s, background 0.2s;
+}
+.shuruHabitDel svg { fill: currentColor; }
+.shuruHabitRow:hover .shuruHabitDel, .shuruHabitDel:focus-visible { opacity: 1; }
+.shuruHabitDel:hover { background: var(--sp-line); color: var(--sp-text); }
+
+.shuruHabitAdd { display: flex; gap: 6px; margin-bottom: 14px; }
+.shuruEmojiPick {
+	width: 36px;
+	flex: none;
+	border-radius: 12px;
+	border: 1px solid var(--sp-line);
+	background: var(--bg-color-blue);
+	font-size: 1rem;
+	cursor: pointer;
+}
+.shuruHabitInput {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 11px;
+	font: inherit;
+	font-size: 0.84rem;
+	color: var(--sp-text);
+	background: color-mix(in srgb, var(--bg-color-blue) 70%, transparent);
+	border: 1px solid var(--sp-line);
+	border-radius: 12px;
+	outline: none;
+}
+.shuruHabitInput:focus { border-color: var(--darkColor-blue); }
+
+.shuruHeatmapWrap {
+	padding-top: 10px;
+	border-top: 1px solid var(--sp-line);
+}
+.shuruHeatmapHead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 0.76rem; font-weight: 700; }
+.shuruHeatmap {
+	display: grid;
+	grid-template-columns: repeat(14, 1fr);
+	gap: 4px;
+}
+.shuruHeatCell {
+	aspect-ratio: 1;
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--textColorDark-blue) 8%, transparent);
+	transition: transform 0.15s;
+}
+.shuruHeatCell:hover { transform: scale(1.25); }
+.shuruHeatCell.lvl-1 { background: color-mix(in srgb, var(--darkColor-blue) 28%, transparent); }
+.shuruHeatCell.lvl-2 { background: color-mix(in srgb, var(--darkColor-blue) 52%, transparent); }
+.shuruHeatCell.lvl-3 { background: color-mix(in srgb, var(--darkColor-blue) 78%, transparent); }
+.shuruHeatCell.lvl-4 { background: var(--darkColor-blue); }
+.shuruHeatCell.today { outline: 1.5px solid var(--shuru-coral); outline-offset: 1px; }
+
+/* ---- Multi-Note Markdown Workspace ---- */
+.shuruNoteTabs {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	margin-bottom: 8px;
+}
+.shuruNoteTabs::-webkit-scrollbar { display: none; }
+.shuruNoteTab {
+	flex: none;
+	max-width: 110px;
+	padding: 5px 11px;
+	font: inherit;
+	font-size: 0.76rem;
+	font-weight: 600;
+	color: var(--sp-muted);
+	background: color-mix(in srgb, var(--bg-color-blue) 60%, transparent);
+	border: 1px solid var(--sp-line);
+	border-radius: 999px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.shuruNoteTab[aria-selected="true"] {
+	color: var(--accentLightTint-blue);
+	background: var(--darkColor-blue);
+	border-color: var(--darkColor-blue);
+}
+.shuruNoteTabAdd {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: 1px dashed color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--darkColor-blue);
+	cursor: pointer;
+}
+.shuruNoteTabAdd svg { fill: currentColor; }
+.shuruNoteTitleRow { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.shuruNoteTitleInput {
+	flex: 1;
+	min-width: 0;
+	padding: 5px 8px;
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--sp-text);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	outline: none;
+}
+.shuruNoteTitleInput:focus { border-color: var(--sp-line); background: color-mix(in srgb, var(--bg-color-blue) 50%, transparent); }
+.shuruNoteDelBtn[hidden] { display: none; }
+
+.shuruNotesPreview {
+	height: 220px;
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 12px 14px;
+	font-size: 0.9rem;
+	line-height: 1.55;
+	color: var(--sp-text);
+	background: color-mix(in srgb, var(--bg-color-blue) 65%, transparent);
+	border: 1px solid var(--sp-line);
+	border-radius: 16px;
+	scrollbar-width: thin;
+}
+.shuruNotesPreview[hidden], .shuruNotesArea[hidden] { display: none; }
+.shuruMdH { margin: 4px 0 6px; font-weight: 800; color: var(--darkerColor-blue); }
+.shuruMdP { margin: 0 0 6px; overflow-wrap: anywhere; }
+.shuruMdGap { height: 6px; }
+.shuruMdLi { display: flex; gap: 6px; margin: 2px 0; }
+.shuruMdDot { color: var(--darkColor-blue); font-weight: 800; }
+.shuruMdCheck { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; cursor: pointer; }
+.shuruMdCheck input { margin-top: 4px; accent-color: var(--darkColor-blue); }
+.shuruMdCheck.done span { text-decoration: line-through; opacity: 0.55; }
+.shuruNotesPreview code {
+	padding: 1px 5px;
+	border-radius: 6px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.82rem;
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, transparent);
+}
+.shuruNotesPreview a { color: var(--darkColor-blue); text-decoration: underline; }
+
+/* ---- Command Palette 2.0 Highlights ---- */
+.shuruPaletteItem.highlight {
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--darkColor-blue) 30%, transparent);
+}
+.shuruPaletteItem.highlight .shuruPaletteLabel {
+	font-size: 1.04rem;
+	color: var(--darkerColor-blue);
+}
+.shuruPaletteSwatch {
+	width: 18px;
+	height: 18px;
+	flex: none;
+	border-radius: 6px;
+	border: 1px solid #0002;
+}
+
+/* ---- Zen Mode 2.0 Bar + Box Breathing ---- */
+.shuruZenBar {
+	position: fixed;
+	top: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 60;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accentLightTint-blue) 75%, transparent);
+	border: 1px solid var(--sp-line);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	opacity: 0.65;
+	transition: opacity 0.25s;
+}
+.shuruZenBar:hover, .shuruZenBar:focus-within { opacity: 1; }
+.shuruZenBar[hidden] { display: none; }
+.shuruZenBtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 13px;
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--sp-muted);
+	background: transparent;
+	border: none;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+}
+.shuruZenBtn svg { fill: currentColor; }
+.shuruZenBtn:hover { color: var(--sp-text); background: var(--sp-line); }
+.shuruZenBtn.active { color: var(--accentLightTint-blue); background: var(--darkColor-blue); }
+
+.shuruBreatheCue {
+	margin-top: 14px;
+	padding: 7px 20px;
+	border-radius: 999px;
+	font-size: 0.88rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--darkColor-blue);
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, var(--accentLightTint-blue));
+	border: 1px solid color-mix(in srgb, var(--darkColor-blue) 30%, transparent);
+	transition: transform 3.8s ease-in-out, background 0.8s;
+}
+.shuruBreatheCue[hidden] { display: none; }
+html.shuru-breathing[data-breathe-phase="0"] .shuruBreatheCue,
+html.shuru-breathing[data-breathe-phase="1"] .shuruBreatheCue {
+	transform: scale(1.16);
+}
+html.shuru-breathing #analogClock,
+html.shuru-breathing #shuruHero {
+	transition: transform 3.8s ease-in-out, filter 3.8s ease-in-out;
+}
+html.shuru-breathing[data-breathe-phase="0"] #analogClock,
+html.shuru-breathing[data-breathe-phase="1"] #analogClock,
+html.shuru-breathing[data-breathe-phase="0"] #shuruHero,
+html.shuru-breathing[data-breathe-phase="1"] #shuruHero {
+	transform: scale(1.07);
+	filter: drop-shadow(0 0 32px color-mix(in srgb, var(--darkColor-blue) 38%, transparent));
+}
+
+/* ---- Responsive adjustments for Hub & Panels ---- */
+@media (max-width: 720px) {
+	html[data-layout="hub"] .shuruHubStrip { grid-template-columns: repeat(2, 1fr); }
+	.shuruPanelWide { width: auto; }
+	.shuruLayoutGrid { grid-template-columns: repeat(3, 1fr); }
+	.shuruLookGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+
+/* =================================================================== */
+/* SHURU GOOGLE BAR & MODERN APPS LAUNCHER                             */
+/* =================================================================== */
+html.shuru-google-bar-on #googleAppsCont,
+html.shuru-google-bar-on #iconContainer {
+	display: none !important;
+}
+html.shuru-google-bar-on .bookmark-button {
+	inset-inline-end: 250px;
+}
+html.shuru-zen #shuruGoogleBar,
+html.shuru-zen #shuruGAppsPanel {
+	display: none !important;
+}
+
+.shuruGoogleBar {
+	position: fixed;
+	top: 16px;
+	inset-inline-end: 20px;
+	z-index: 45;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 8px 5px 14px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accentLightTint-blue) 74%, transparent);
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	box-shadow: var(--shuru-shadow, 0 8px 24px -14px #0003);
+	backdrop-filter: blur(16px) saturate(150%);
+	-webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.shuruGoogleBar[hidden] { display: none; }
+
+.shuruGTextLink {
+	padding: 6px 8px;
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: var(--sp-text);
+	text-decoration: none;
+	border-radius: 999px;
+	transition: background 0.2s, color 0.2s;
+}
+.shuruGTextLink:hover {
+	background: color-mix(in srgb, var(--darkColor-blue) 10%, transparent);
+	color: var(--darkColor-blue);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.shuruGAppsBtn {
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--sp-text);
+	cursor: pointer;
+	transition: background 0.2s, transform 0.2s var(--sp-ease);
+}
+.shuruGAppsBtn:hover,
+.shuruGAppsBtn.active {
+	background: color-mix(in srgb, var(--textColorDark-blue) 11%, transparent);
+}
+.shuruGAppsBtn:focus-visible { outline: 2px solid var(--darkColor-blue); outline-offset: 2px; }
+
+.shuruGAvatar {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: 0.96rem;
+	font-weight: 700;
+	color: #fff;
+	text-decoration: none;
+	box-shadow: 0 2px 8px #0003;
+	transition: transform 0.2s var(--sp-ease), box-shadow 0.2s;
+}
+.shuruGAvatar:hover {
+	transform: scale(1.06);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--darkColor-blue) 25%, transparent);
+}
+
+/* ---- Floating Google Apps Launcher Sheet ---- */
+.shuruGAppsPanel {
+	position: fixed;
+	top: 72px;
+	inset-inline-end: 20px;
+	z-index: 55;
+	width: 336px;
+	max-width: calc(100vw - 24px);
+	max-height: min(520px, calc(100vh - 100px));
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 10px;
+	border-radius: 28px;
+	background: color-mix(in srgb, #e9eef6 78%, var(--accentLightTint-blue));
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.85) inset,
+		0 24px 56px -18px rgba(15, 23, 42, 0.28);
+	backdrop-filter: blur(22px) saturate(165%);
+	-webkit-backdrop-filter: blur(22px) saturate(165%);
+	animation: sp-panel 0.22s var(--sp-ease);
+	transform-origin: top right;
+	scrollbar-width: thin;
+}
+.shuruGAppsPanel[hidden] { display: none; }
+
+.shuruGFavCard {
+	background: color-mix(in srgb, #ffffff 94%, var(--accentLightTint-blue));
+	border-radius: 22px;
+	padding: 14px 10px 12px;
+	box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.12);
+}
+.shuruGFavHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 8px 10px;
+}
+.shuruGFavTitle {
+	margin: 0;
+	font-size: 1.02rem;
+	font-weight: 600;
+	color: var(--sp-text);
+	letter-spacing: -0.01em;
+}
+.shuruGEditBtn {
+	width: 40px;
+	height: 30px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: none;
+	border-radius: 999px;
+	background: color-mix(in srgb, #1a73e8 15%, var(--accentLightTint-blue));
+	color: var(--sp-text);
+	cursor: pointer;
+	transition: background 0.2s, transform 0.15s;
+}
+.shuruGEditBtn:hover { background: color-mix(in srgb, #1a73e8 24%, var(--accentLightTint-blue)); }
+.shuruGEditBtn.active { background: var(--darkColor-blue); color: #fff; }
+
+.shuruGGrid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+}
+.shuruGMoreGrid {
+	padding: 10px 10px 6px;
+}
+
+.shuruGItem {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	padding: 11px 6px;
+	border-radius: 16px;
+	border: none;
+	background: transparent;
+	color: var(--sp-text);
+	text-decoration: none;
+	font: inherit;
+	cursor: pointer;
+	transition: background 0.18s, transform 0.18s var(--sp-ease);
+}
+.shuruGItem:hover {
+	background: color-mix(in srgb, var(--darkColor-blue) 9%, transparent);
+	transform: translateY(-2px);
+}
+.shuruGIcon {
+	width: 42px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+}
+.shuruGIcon svg { width: 38px; height: 38px; display: block; }
+.shuruGAvatarTile { width: 38px; height: 38px; font-size: 1.15rem; box-shadow: none; }
+.shuruGLabel {
+	font-size: 0.78rem;
+	font-weight: 500;
+	color: var(--sp-text);
+	max-width: 86px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Edit Mode */
+.shuruGEditBar {
+	margin: 0 6px 10px;
+	padding: 10px;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--bg-color-blue) 70%, transparent);
+	border: 1px solid var(--sp-line);
+}
+.shuruGEditBar[hidden] { display: none; }
+.shuruGEditRow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.shuruGEditLbl { font-size: 0.74rem; font-weight: 700; color: var(--sp-muted); flex: 1; }
+.shuruGAvatarInput {
+	width: 42px;
+	padding: 4px 6px;
+	text-align: center;
+	font: inherit;
+	font-size: 0.84rem;
+	font-weight: 700;
+	color: var(--sp-text);
+	background: var(--accentLightTint-blue);
+	border: 1px solid var(--sp-line);
+	border-radius: 8px;
+	outline: none;
+}
+.shuruGAvatarInput:focus { border-color: var(--darkColor-blue); }
+.shuruGResetBtn {
+	padding: 4px 10px;
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--darkColor-blue);
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, transparent);
+	border: none;
+	border-radius: 999px;
+	cursor: pointer;
+}
+.shuruGColorRow { display: flex; gap: 7px; margin-bottom: 6px; }
+.shuruGColorDot {
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 50%;
+	border: 2px solid transparent;
+	cursor: pointer;
+	transition: transform 0.15s;
+}
+.shuruGColorDot.active { border-color: var(--sp-text); transform: scale(1.15); }
+.shuruGEditHint { font-size: 0.7rem; color: var(--sp-muted); }
+
+.shuruGPinBadge {
+	position: absolute;
+	top: 5px;
+	inset-inline-end: 8px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 1;
+	color: #fff;
+	background: var(--darkColor-blue);
+	box-shadow: 0 2px 6px #0003;
+}
+.shuruGItem.editing.is-fav .shuruGPinBadge { background: var(--shuru-coral); }
+
+/* Counter-invert full-color Google brand SVGs & avatars in inverted dark mode */
+html[data-preferred-theme="dark"]:not(:has(#darkTheme:checked)) :is(.shuruGIcon, .shuruGAvatar, .shuruGColorDot),
+html[data-preferred-theme="system"][data-system-dark="true"]:not(:has(#darkTheme:checked)) :is(.shuruGIcon, .shuruGAvatar, .shuruGColorDot),
+html:has(body[data-bg="color"] .menuBar .themeSegment[data-active="dark"]):not(:has(#darkTheme:checked)) :is(.shuruGIcon, .shuruGAvatar, .shuruGColorDot),
+html:has(body[data-bg="color"][sysTheme="systemDark"] .menuBar .themeSegment[data-active="system"]):not(:has(#darkTheme:checked)) :is(.shuruGIcon, .shuruGAvatar, .shuruGColorDot) {
+	filter: invert(1) hue-rotate(180deg);
+	-webkit-filter: invert(1) hue-rotate(180deg);
+}
+/* Avoid double-inverting the avatar inside .shuruGIcon */
+.shuruGIcon .shuruGAvatarTile {
+	filter: none !important;
+	-webkit-filter: none !important;
+}
+
+@media (max-width: 720px) {
+	.shuruGoogleBar { top: 10px; inset-inline-end: 10px; gap: 4px; padding: 4px 6px 4px 10px; }
+	.shuruGTextLink { font-size: 0.78rem; padding: 5px 6px; }
+	.shuruGAppsPanel { top: 62px; inset-inline-end: 10px; width: min(330px, calc(100vw - 20px)); }
+}
+
+
+/* =================================================================== */
+/* SHURU 3.0 SIGNATURE HOME REDESIGN                                   */
+/* Smart Greeting, Spotlight Searchbar, AI Direct Ask, Inline Grid,    */
+/* & Elevated Focus Hub Bento Micro-Visualizations                     */
+/* =================================================================== */
+
+/* ---- Smart Greeting polish ---- */
+#userText.shuru-smart-placeholder {
+	font-weight: 600;
+	opacity: 0.82;
+}
+#userText:hover::after {
+	content: " ✎";
+	font-size: 0.72em;
+	opacity: 0.45;
+	-webkit-text-fill-color: var(--sp-muted);
+}
+#userText:focus::after { content: none; }
+
+/* ---- Focus Hub balanced above-the-fold vertical rhythm ---- */
+html[data-layout="hub"] .centerDiv {
+	padding-top: clamp(22px, 6.5vh, 76px);
+	padding-bottom: 48px;
+}
+html[data-layout="hub"] .shuruHeroTime {
+	font-size: clamp(4.4rem, 10.5vw, 7.2rem);
+}
+html[data-layout="hub"] #userText {
+	font-size: 1.12rem;
+	margin-bottom: 8px;
+}
+html[data-layout="hub"] .searchbar {
+	margin-top: 20px;
+	height: 60px;
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.85) inset,
+		0 18px 40px -18px color-mix(in srgb, var(--darkerColor-blue) 42%, transparent);
+}
+html[data-layout="hub"] .shuruHubStrip {
+	margin-top: 16px;
+	gap: 10px;
+}
+
+/* ---- Elevated Focus Hub Bento Cards with micro-visualizations ---- */
+.shuruHubCard {
+	position: relative;
+	overflow: hidden;
+	padding: 11px 13px;
+	border-radius: 20px;
+}
+.shuruHubIconWrap {
+	position: relative;
+	width: 34px;
+	height: 34px;
+	flex: none;
+	border-radius: 12px;
+	display: grid;
+	place-items: center;
+	background: color-mix(in srgb, var(--darkColor-blue) 10%, transparent);
+	color: var(--darkColor-blue);
+}
+.shuruHubCard.active .shuruHubIconWrap {
+	background: var(--darkColor-blue);
+	color: var(--accentLightTint-blue);
+}
+.shuruHubCard.active .shuruHubIconWrap svg { fill: currentColor; }
+
+/* Timer live progress bar along bottom edge */
+.shuruHubProg {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	background: color-mix(in srgb, var(--darkColor-blue) 10%, transparent);
+}
+.shuruHubProgFill {
+	display: block;
+	height: 100%;
+	width: 0%;
+	background: linear-gradient(90deg, var(--darkColor-blue), var(--shuru-coral));
+	transition: width 0.5s linear;
+}
+
+/* Soundscape animated equalizer inside Bento card */
+.shuruHubEq {
+	display: none;
+	align-items: flex-end;
+	gap: 2.5px;
+	height: 14px;
+}
+.shuruHubEq i {
+	width: 3px;
+	border-radius: 2px;
+	background: currentColor;
+	animation: sp-eq 0.7s ease-in-out infinite alternate;
+}
+.shuruHubEq i:nth-child(2) { animation-delay: 0.2s; }
+.shuruHubEq i:nth-child(3) { animation-delay: 0.42s; }
+#shuruHubSound.active .shuruHubIconWrap svg { display: none; }
+#shuruHubSound.active .shuruHubEq { display: flex; }
+
+/* Habits mini circular progress ring */
+.shuruHubRing { width: 26px; height: 26px; transform: rotate(-90deg); fill: none !important; }
+.shuruHubRingBg { fill: none; stroke: color-mix(in srgb, var(--darkColor-blue) 18%, transparent); stroke-width: 3; }
+.shuruHubRingFg {
+	fill: none;
+	stroke: var(--darkColor-blue);
+	stroke-width: 3;
+	stroke-linecap: round;
+	transition: stroke-dashoffset 0.4s var(--sp-ease);
+}
+
+/* ---- Spotlight Searchbar Ctrl+K Keycap ---- */
+.shuruSearchKbd {
+	height: 30px;
+	padding: 0 9px;
+	margin-inline-end: 4px;
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--sp-muted) !important;
+	background: color-mix(in srgb, var(--darkColor-blue) 8%, transparent) !important;
+	border: 1px solid var(--sp-line) !important;
+	border-radius: 9px !important;
+	box-shadow: none !important;
+	white-space: nowrap;
+	cursor: pointer;
+	flex: none;
+}
+.shuruSearchKbd:hover {
+	color: var(--darkColor-blue) !important;
+	border-color: color-mix(in srgb, var(--darkColor-blue) 38%, transparent) !important;
+	background: color-mix(in srgb, var(--darkColor-blue) 14%, transparent) !important;
+}
+
+/* ---- AI Direct Ask Bar ---- */
+.shuruAskBar {
+	display: none;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	margin-top: 12px;
+	animation: sp-pop 0.4s var(--sp-ease) 0.08s both;
+}
+html.shuru-ask-on:is([data-layout="hub"], [data-layout="studio"]) .shuruAskBar {
+	display: flex;
+}
+html.shuru-ask-on:is([data-layout="hub"], [data-layout="studio"]) .searchWithCont {
+	display: none !important;
+}
+html.shuru-zen .shuruAskBar { display: none !important; }
+
+.shuruAskChip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 13px;
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--sp-text);
+	background: color-mix(in srgb, var(--accentLightTint-blue) 74%, transparent);
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	border-radius: 999px;
+	box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--darkerColor-blue) 45%, transparent);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	cursor: pointer;
+	transition: transform 0.2s var(--sp-ease), border-color 0.2s, background 0.2s;
+}
+.shuruAskChip:hover {
+	transform: translateY(-2px);
+	border-color: color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+	background: var(--accentLightTint-blue);
+}
+.shuruAskIcon { display: grid; place-items: center; flex: none; }
+.shuruAskIcon svg { display: block; }
+
+/* ---- Inline Glass Squircle Shortcuts Grid ---- */
+.shuruQuickGrid {
+	display: none;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 14px 18px;
+	width: 100%;
+	margin-top: 24px;
+	animation: sp-pop 0.45s var(--sp-ease) 0.14s both;
+}
+html.shuru-quick-grid-on:is([data-layout="hub"], [data-layout="studio"]) .shuruQuickGrid {
+	display: flex;
+}
+html.shuru-quick-grid-on[data-layout="hub"] #shortcuts-section {
+	display: none !important;
+}
+html.shuru-zen .shuruQuickGrid { display: none !important; }
+
+.shuruScTile {
+	position: relative;
+	width: 72px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: transparent;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+}
+.shuruScLink {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 7px;
+	width: 100%;
+	text-decoration: none;
+	color: var(--sp-text);
+}
+.shuruScIconBox {
+	width: 54px;
+	height: 54px;
+	border-radius: 18px;
+	display: grid;
+	place-items: center;
+	background: color-mix(in srgb, var(--accentLightTint-blue) 82%, transparent);
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	box-shadow: var(--shuru-shadow, 0 10px 24px -16px #0004);
+	backdrop-filter: blur(14px) saturate(150%);
+	-webkit-backdrop-filter: blur(14px) saturate(150%);
+	transition: transform 0.25s var(--sp-ease), box-shadow 0.25s, border-color 0.2s;
+}
+.shuruScTile:hover .shuruScIconBox {
+	transform: translateY(-4px) scale(1.04);
+	border-color: color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+	box-shadow: var(--shuru-shadow-hover);
+}
+.shuruScFavicon {
+	width: 26px;
+	height: 26px;
+	border-radius: 6px;
+	object-fit: contain;
+}
+.shuruScLetter {
+	width: 30px;
+	height: 30px;
+	border-radius: 10px;
+	display: grid;
+	place-items: center;
+	font-size: 0.92rem;
+	font-weight: 800;
+	color: #fff;
+}
+.shuruScName {
+	font-size: 0.76rem;
+	font-weight: 600;
+	color: var(--sp-text);
+	max-width: 72px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-align: center;
+}
+.shuruScAddBtn { gap: 7px; }
+.shuruScAddIcon {
+	font-size: 1.4rem;
+	font-weight: 500;
+	color: var(--darkColor-blue);
+	border-style: dashed;
+	border-color: color-mix(in srgb, var(--darkColor-blue) 36%, transparent);
+	background: color-mix(in srgb, var(--accentLightTint-blue) 50%, transparent);
+}
+
+.shuruScMiniBtn {
+	position: absolute;
+	top: -5px;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 50%;
+	border: 1px solid var(--sp-line);
+	background: var(--accentLightTint-blue);
+	color: var(--sp-muted);
+	font-size: 11px;
+	font-weight: 700;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	opacity: 0;
+	transform: scale(0.85);
+	transition: opacity 0.16s, transform 0.16s, color 0.15s, background 0.15s;
+	box-shadow: 0 3px 8px #0002;
+}
+.shuruScMiniBtn.edit { inset-inline-start: 2px; }
+.shuruScMiniBtn.del { inset-inline-end: 2px; font-size: 13px; }
+.shuruScTile:hover .shuruScMiniBtn,
+.shuruScMiniBtn:focus-visible { opacity: 1; transform: scale(1); }
+.shuruScMiniBtn.del:hover { background: var(--shuru-coral); color: #fff; border-color: var(--shuru-coral); }
+.shuruScMiniBtn.edit:hover { background: var(--darkColor-blue); color: #fff; border-color: var(--darkColor-blue); }
+
+/* ---- Add/Edit Shortcut Modal ---- */
+.shuruScOverlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: grid;
+	place-items: center;
+	background: color-mix(in srgb, var(--darkerColor-blue) 22%, transparent);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	animation: sp-fade 0.16s ease;
+}
+.shuruScDialog {
+	width: min(360px, 90vw);
+	padding: 20px 22px;
+	box-sizing: border-box;
+	border-radius: 24px;
+	color: var(--sp-text);
+	background: color-mix(in srgb, var(--accentLightTint-blue) 96%, transparent);
+	border: 1px solid var(--shuru-edge, var(--sp-line));
+	box-shadow: 0 32px 70px -24px color-mix(in srgb, var(--darkerColor-blue) 60%, transparent);
+	animation: sp-panel 0.22s var(--sp-ease);
+}
+.shuruScDialog h3 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 800; }
+.shuruScLbl { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 700; color: var(--sp-muted); }
+.shuruScField {
+	padding: 10px 12px;
+	font: inherit;
+	font-size: 0.92rem;
+	font-weight: 500;
+	color: var(--sp-text);
+	background: color-mix(in srgb, var(--bg-color-blue) 75%, transparent);
+	border: 1px solid var(--sp-line);
+	border-radius: 13px;
+	outline: none;
+}
+.shuruScField:focus { border-color: var(--darkColor-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--darkColor-blue) 14%, transparent); }
+.shuruScActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+/* Dark mode counter-inversion for favicons, letters, and AI ask icons */
+html[data-preferred-theme="dark"]:not(:has(#darkTheme:checked)) :is(.shuruScFavicon, .shuruScLetter, .shuruAskIcon),
+html[data-preferred-theme="system"][data-system-dark="true"]:not(:has(#darkTheme:checked)) :is(.shuruScFavicon, .shuruScLetter, .shuruAskIcon),
+html:has(body[data-bg="color"] .menuBar .themeSegment[data-active="dark"]):not(:has(#darkTheme:checked)) :is(.shuruScFavicon, .shuruScLetter, .shuruAskIcon),
+html:has(body[data-bg="color"][sysTheme="systemDark"] .menuBar .themeSegment[data-active="system"]):not(:has(#darkTheme:checked)) :is(.shuruScFavicon, .shuruScLetter, .shuruAskIcon) {
+	filter: invert(1) hue-rotate(180deg);
+	-webkit-filter: invert(1) hue-rotate(180deg);
+}
+
+@media (max-width: 720px) {
+	.shuruSearchKbd { display: none; }
+	.shuruQuickGrid { gap: 10px 12px; }
+	.shuruScTile { width: 64px; }
+	.shuruScIconBox { width: 48px; height: 48px; border-radius: 15px; }
+}
+
+
+/* ---- Color & Surface Elevation Polish (Light & Dark Harmony) ---- */
+html:is([data-layout="hub"], [data-layout="studio"]) :is(.shuruMeta, .shuruHubCard, .shuruAskChip, .shuruScIconBox, .searchbar) {
+	background: color-mix(in srgb, #ffffff 80%, var(--accentLightTint-blue));
+	border: 1px solid rgba(255, 255, 255, 0.88);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.95) inset,
+		0 12px 30px -18px color-mix(in srgb, var(--darkerColor-blue) 42%, transparent);
+}
+html[data-layout="hub"] .shuruHubCard:hover,
+html[data-layout="hub"] .shuruScTile:hover .shuruScIconBox {
+	background: color-mix(in srgb, #ffffff 94%, var(--accentLightTint-blue));
+	box-shadow:
+		0 1px 0 #fff inset,
+		0 18px 36px -16px color-mix(in srgb, var(--darkerColor-blue) 52%, transparent);
+}
+
+/* Harmonious subtle accent colors for each Bento card icon */
+#shuruHubTimer .shuruHubIconWrap {
+	background: color-mix(in srgb, var(--darkColor-blue) 12%, transparent);
+	color: var(--darkColor-blue);
+}
+#shuruHubSound .shuruHubIconWrap {
+	background: rgba(2, 132, 199, 0.12);
+	color: #0284c7;
+}
+#shuruHubSound .shuruHubIconWrap svg { fill: #0284c7; }
+#shuruHubHabits .shuruHubIconWrap {
+	background: rgba(242, 92, 84, 0.12);
+	color: var(--shuru-coral);
+}
+#shuruHubHabits .shuruHubRingBg { stroke: rgba(242, 92, 84, 0.22); }
+#shuruHubHabits .shuruHubRingFg { stroke: var(--shuru-coral); }
+#shuruHubNotes .shuruHubIconWrap {
+	background: rgba(99, 102, 241, 0.12);
+	color: #4f46e5;
+}
+#shuruHubNotes .shuruHubIconWrap svg { fill: #4f46e5; }
+
+#shuruHubTimer.active .shuruHubIconWrap {
+	background: var(--darkColor-blue);
+	color: #fff;
+}
+#shuruHubSound.active .shuruHubIconWrap {
+	background: #0284c7;
+	color: #fff;
+}
+
+/* Keep Obsidian Ink look letter-spacing safe against glyph clipping too */
+html[data-look="obsidian"] .shuruHeroTime {
+	letter-spacing: -0.05em;
+	padding: 0.06em 0.12em;
 }

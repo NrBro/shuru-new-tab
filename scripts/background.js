@@ -38,7 +38,9 @@ const COMMAND_ACTIONS = {
     "toggle-google-apps": "toggle-google-apps",
     "voice-search": "voice-search",
     "shuru-zen": "shuru-zen",
-    "shuru-palette": "shuru-palette"
+    "shuru-palette": "shuru-palette",
+    "shuru-soundscape": "shuru-soundscape",
+    "shuru-habits": "shuru-habits"
 };
 
 // Keyboard shortcuts

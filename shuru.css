@@ -87,7 +87,7 @@ body[data-bg="wallpaper"] #userText {
 	box-shadow: 0 0 0 7px color-mix(in srgb, var(--darkColor-blue) 18%, transparent), var(--shuru-shadow-hover);
 }
 #searchQ { font-weight: 500; font-size: 1.05rem; }
-.searchbar-content .searchControls button:not(#clearSearchButton) {
+.searchbar-content .searchControls button:not(#clearSearchButton):not(#shuruSearchKbd) {
 	background: linear-gradient(135deg, var(--darkColor-blue), var(--darkerColor-blue)) !important;
 	border-radius: 999px;
 	font-weight: 700;
